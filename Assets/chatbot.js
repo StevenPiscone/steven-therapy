@@ -71,7 +71,7 @@ const flow = {
         { label: "45 min · 60€", key: "duree", val: "45 min (60€)", minutes: 45, next: nextStep },
         { label: "1h · 80€", key: "duree", val: "1h (80€)", minutes: 60, next: nextStep },
         { label: "1h30 · 120€", key: "duree", val: "1h30 (120€)", minutes: 90, next: nextStep },
-        { label: "2h · 150€", key: "duree", val: "2h (150€)", minutes: 120, next: nextStep }
+        { label: "2h · 160€", key: "duree", val: "2h (160€)", minutes: 120, next: nextStep }
       ];
       // 30 min reserve au cabinet uniquement (non rentable en deplacement, voir CONTEXT.md)
       return chatSel.format === "à domicile" ? all.filter(c => c.minutes !== 30) : all;

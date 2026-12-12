@@ -43,7 +43,7 @@
 
   <!-- SEO -->
   <title>Massage Sportif & Deep Tissue | Steven Therapy | Paris & Île-de-France</title>
-  <meta name="description" content="Massage sportif et deep tissue à domicile à Paris & Île-de-France ou en cabinet à Choisy-le-Roi. Formé par Marius Malarme, champion d'Europe. 48 avis 5 étoiles.">
+  <meta name="description" content="Massage sportif et deep tissue à domicile à Paris & Île-de-France ou en cabinet à Choisy-le-Roi. Formé par Marius Malarme, champion d'Europe. 49 avis 5 étoiles.">
   <meta name="keywords" content="massage sportif Paris, deep tissue Paris, masseur sportif Île-de-France, massage à domicile Paris, récupération musculaire">
   <link rel="canonical" href="https://steventherapy.fr/">
 
@@ -86,7 +86,7 @@
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5",
-      "reviewCount": "48"
+      "reviewCount": "49"
     },
     "review": [
       {
@@ -115,9 +115,9 @@
       },
       {
         "@type": "Review",
-        "author": {"@type": "Person", "name": "Sab B."},
+        "author": {"@type": "Person", "name": "Karine L."},
         "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
-        "reviewBody": "Excellente prestation, massage de qualité et correspondant aux attentes. Douceur et pression, le combo parfait. Je sais déjà que je referai appel au service de Steven. Je recommande++++"
+        "reviewBody": "J'ai eu le plaisir de recevoir un massage Deep Tissue qui m'a fait énormément de bien. Mes douleurs dorsales se sont nettement allégées après la séance. Étant moi-même professionnelle du massage et ayant l'habitude de me faire masser régulièrement, je suis particulièrement attentive à la qualité du toucher et à la maîtrise des gestes. Et je peux dire que le masseur est vraiment doué, avec une belle maîtrise de sa pratique. Un massage efficace, réalisé avec compétence et professionnalisme. Je recommande vivement Steven Therapy !"
       },
       {
         "@type": "Review",
@@ -222,7 +222,7 @@
         {
           "@type": "Offer",
           "name": "Séance 2 heures",
-          "price": "150",
+          "price": "160",
           "priceCurrency": "EUR",
           "description": "Corps entier, avec le plus de temps passé sur les zones de tension.",
           "itemOffered": { "@type": "Service", "name": "Massage deep tissue ou sportif 2h", "serviceType": "Massage sportif" }
@@ -956,10 +956,13 @@
     }
 
     .format-card {
+      display: block;
       background: var(--gris);
       padding: 32px 28px;
       text-align: center;
       border: 1px solid transparent;
+      text-decoration: none;
+      color: inherit;
       transition: border-color 0.2s;
     }
 
@@ -1556,23 +1559,82 @@
       color: rgba(253,252,248,0.7);
     }
 
-    .contact-zone {
-      padding: 24px;
-      background: var(--gris);
+    /* ─── ZONE D'INTERVENTION ─── */
+    #zone-intervention {
+      padding: 60px 0;
+    }
+
+    #zone-intervention .section-header {
+      margin-bottom: 40px;
+    }
+
+    .zone-cabinet {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 40px;
+      align-items: stretch;
+      padding: 28px;
+      background: var(--noir);
       border-left: 3px solid var(--or);
     }
 
-    .contact-zone-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 20px;
-      color: var(--blanc);
-      margin-bottom: 12px;
+    .zone-cabinet .contact-map { min-height: 320px; }
+    .zone-cabinet .contact-map iframe { height: 100%; min-height: 320px; }
+
+    .zone-autres {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .zone-carte {
+      padding: 24px 28px;
+      background: var(--noir);
+      border-left: 3px solid var(--or);
+    }
+
+    .zone-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+
+    .zone-adresse {
+      font-size: 14px;
+      margin-bottom: 20px;
     }
 
     .contact-zone-text {
-      font-size: 13px;
+      font-size: 14px;
       color: rgba(253,252,248,0.5);
       line-height: 1.7;
+    }
+
+    .contact-cabinet-access {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-cabinet-access p {
+      font-size: 14px;
+      color: rgba(253,252,248,0.5);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .contact-map {
+      overflow: hidden;
+    }
+
+    .contact-map iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 0;
     }
 
     .contact-cta-block {
@@ -1845,6 +1907,8 @@
       .apropos-text-scroll::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.4); border-radius: 2px; }
       .avis-card { flex: 0 0 85vw; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .zone-cabinet { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+      .zone-autres { grid-template-columns: 1fr; gap: 16px; }
       .contact-cta-block { position: static; }
     }
 
@@ -1988,7 +2052,7 @@
       background: var(--noir);
     }
 
-    #prestations, #apropos, #tarifs {
+    #prestations, #apropos, #tarifs, #zone-intervention {
       background: var(--gris);
     }
 
@@ -2065,7 +2129,7 @@
         <p class="hero-subtitle-light">À domicile · En cabinet · En salle de sport</p>
         <div class="hero-stats">
           <div>
-            <div class="hero-stat-value"><span class="count-up" data-target="48">48</span></div>
+            <div class="hero-stat-value"><span class="count-up" data-target="49">49</span></div>
             <div class="hero-stat-label">Avis 5 étoiles</div>
           </div>
           <div>
@@ -2141,11 +2205,11 @@
           <div class="format-name">À DOMICILE</div>
           <p class="format-desc">Je me déplace chez toi avec tout le matériel.</p>
         </div>
-        <div class="format-card">
+        <a href="#zone-intervention" class="format-card">
           <div class="format-icon">🛋️</div>
           <div class="format-name">EN CABINET</div>
-          <p class="format-desc">Massage sportif en cabinet, à Choisy-le-Roi (94).</p>
-        </div>
+          <p class="format-desc">Tu te déplaces en cabinet.</p>
+        </a>
         <div class="format-card">
           <div class="format-icon">🏋️</div>
           <div class="format-name">EN SALLE</div>
@@ -2313,7 +2377,7 @@
               </div>
               <div class="credential">
                 <div class="credential-icon">⭐</div>
-                <div class="credential-text"><strong>48 avis 5 étoiles</strong><br>Sur Google Business</div>
+                <div class="credential-text"><strong>49 avis 5 étoiles</strong><br>Sur Google Business</div>
               </div>
             </div>
           </div>
@@ -2328,13 +2392,13 @@
       <div class="avis-header">
         <div>
           <div class="section-label">Ce qu'ils disent</div>
-          <h2 class="section-title"><span class="count-up" data-target="48">48</span> avis <span>5 étoiles.</span></h2>
+          <h2 class="section-title"><span class="count-up" data-target="49">49</span> avis <span>5 étoiles.</span></h2>
         </div>
         <div class="avis-score">
           <div class="avis-score-value">5.0</div>
           <div>
             <div class="avis-stars">★★★★★</div>
-            <div class="avis-count">48 avis Google vérifiés</div>
+            <div class="avis-count">49 avis Google vérifiés</div>
           </div>
         </div>
       </div>
@@ -2375,10 +2439,10 @@
           </div>
           <div class="avis-card">
             <div class="avis-card-stars">★★★★★</div>
-            <p class="avis-card-text">"Excellente prestation, massage de qualité et correspondant aux attentes. Douceur et pression, le combo parfait. Je sais déjà que je referai appel au service de Steven. Je recommande++++"</p>
+            <p class="avis-card-text">"J'ai eu le plaisir de recevoir un massage Deep Tissue qui m'a fait énormément de bien. Mes douleurs dorsales se sont nettement allégées après la séance. Étant moi-même professionnelle du massage et ayant l'habitude de me faire masser régulièrement, je suis particulièrement attentive à la qualité du toucher et à la maîtrise des gestes. Et je peux dire que le masseur est vraiment doué, avec une belle maîtrise de sa pratique. Un massage efficace, réalisé avec compétence et professionnalisme. Je recommande vivement Steven Therapy !"</p>
             <div class="avis-card-footer">
-              <div class="avis-card-author">Sab B.</div>
-              <div class="avis-card-sport">Running</div>
+              <div class="avis-card-author">Karine L.</div>
+              <div class="avis-card-sport">Bien-être</div>
             </div>
           </div>
           <div class="avis-card">
@@ -2490,7 +2554,7 @@
                 <div class="tarif-duree">2 heures</div>
                 <div class="tarif-prestation">Deep tissue ou sportif corps entier</div>
               </div>
-              <div class="tarif-prix">150€</div>
+              <div class="tarif-prix">160€</div>
             </li>
           </ul>
           <div class="tarif-offre">
@@ -2539,7 +2603,7 @@
         </details>
         <details class="faq-teaser-item">
           <summary>Es-tu certifié ?<span class="faq-teaser-icon"></span></summary>
-          <p class="faq-teaser-answer">Oui, formé par Marius Malarme, champion d'Europe de massage 2022 et 2025. En activité depuis janvier 2026, avec 48 avis 5 étoiles sur Google.</p>
+          <p class="faq-teaser-answer">Oui, formé par Marius Malarme, champion d'Europe de massage 2022 et 2025. En activité depuis janvier 2026, avec 49 avis 5 étoiles sur Google.</p>
         </details>
         <details class="faq-teaser-item">
           <summary>Le deep tissue, ça fait mal ?<span class="faq-teaser-icon"></span></summary>
@@ -2604,6 +2668,41 @@
     </div>
   </section>
 
+  <!-- ─── ZONE D'INTERVENTION ─── -->
+  <section id="zone-intervention">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Où me trouver</div>
+        <h2 class="section-title">Zone d'<span>intervention</span></h2>
+      </div>
+
+      <div class="zone-cabinet">
+        <div class="contact-map" id="contactMap">
+          <iframe src="https://www.google.com/maps?q=10+Avenue+Victor+Hugo,+94600+Choisy-le-Roi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Localisation du cabinet Steven Therapy, 10 Avenue Victor Hugo, 94600 Choisy-le-Roi"></iframe>
+        </div>
+        <div class="zone-cabinet-infos">
+          <div class="zone-label">Cabinet</div>
+          <div class="zone-adresse"><strong style="color: var(--blanc)">10 Avenue Victor Hugo, 94600 Choisy-le-Roi</strong></div>
+          <div class="contact-cabinet-access">
+            <p><strong style="color: var(--blanc)">🚆 En transport</strong> : RER C (arrêt Choisy-le-Roi) ou tramway T9 (arrêt Rouget de Lisle), à quelques minutes à pied du cabinet. Le TVM et plusieurs lignes de bus (103, 183, 185, 393, 182, 282, 483, Choisybus) desservent aussi le quartier.</p>
+            <p><strong style="color: var(--blanc)">🚗 En voiture</strong> : Choisy-le-Roi est traversée directement par l'A86. L'A6 est à quelques minutes par Fresnes, et l'A4 un peu plus loin vers Créteil.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="zone-autres">
+        <div class="zone-carte">
+          <div class="zone-label">Déplacements</div>
+          <p class="contact-zone-text"><strong style="color: var(--blanc)">Paris & Île-de-France</strong></p>
+        </div>
+        <div class="zone-carte">
+          <div class="zone-label">Événements en salle</div>
+          <p class="contact-zone-text"><strong style="color: var(--blanc)">On Air (La Ville-du-Bois, 91 & Ivry-sur-Seine, 94)</strong> et <strong style="color: var(--blanc)">Keepcool (Savigny)</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ─── CONTACT ─── -->
   <section id="contact">
     <div class="container">
@@ -2630,22 +2729,6 @@
                 <div class="contact-method-value">@steven_therapy</div>
               </div>
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=10+Avenue+Victor+Hugo+94600+Choisy-le-Roi" target="_blank" class="contact-method">
-              <div class="contact-method-icon">📍</div>
-              <div>
-                <div class="contact-method-label">Cabinet</div>
-                <div class="contact-method-value">10 Av. Victor Hugo, Choisy-le-Roi</div>
-              </div>
-            </a>
-          </div>
-
-          <div class="contact-zone">
-            <div class="contact-zone-title">ZONE D'INTERVENTION</div>
-            <p class="contact-zone-text">
-              <strong style="color: var(--or)">Cabinet</strong> au 10 Avenue Victor Hugo, <strong style="color: var(--blanc)">94600 Choisy-le-Roi</strong>.<br>
-              <strong style="color: var(--or)">Déplacements</strong> : <strong style="color: var(--blanc)">Paris & Île-de-France</strong>.<br>
-              <strong style="color: var(--or)">Événements en salle</strong> : <strong style="color: var(--blanc)">On Air (La Ville-du-Bois, 91 & Ivry-sur-Seine, 94)</strong> et <strong style="color: var(--blanc)">Keepcool (Savigny)</strong>.
-            </p>
           </div>
         </div>
 
