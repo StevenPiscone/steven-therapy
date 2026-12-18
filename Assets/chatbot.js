@@ -13,6 +13,17 @@ let chatHistory = [];
 let chatCurrentStep = null;
 const ASK_COOLDOWN_MS = 8000;
 
+// Langue de la page (<html lang>). Meme fichier pour le site FR et la page /en/ :
+// t("texte FR", "texte EN") evite de maintenir deux copies du parcours.
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const t = (fr, en) => (LANG === 'en' ? en : fr);
+const FORMAT_DOMICILE = t("à domicile", "at your home or hotel");
+const FORMAT_PARIS = t("au cabinet de Paris 7e (3 rue Valadon)", "at the Paris 7th clinic (3 rue Valadon)");
+const BACK_LABEL = t("Retour", "Back");
+const SEND_LABEL = t("Envoyer", "Send");
+const WA_LABEL = t('Contacter sur WhatsApp', 'Contact on WhatsApp');
+const fmtSlot = (slot) => (LANG === 'en' ? slot.replace('h', ':') : slot);
+
 // Evenements GA4 du chatbot, pour suivre le parcours visiteur -> ouverture du
 // chat -> envoi WhatsApp. N'envoie rien si le consentement cookies n'a pas
 // ete donne (gtag n'existe alors pas, voir Assets/cookie-consent.js).
@@ -33,52 +44,61 @@ const WA_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentCol
 
 const flow = {
   entry: {
-    msg: "Salut champion 👋 Je suis l'assistant de Steven. Prêt à mieux récupérer ? Dis-moi ce qu'il te faut.",
+    msg: t("Salut champion 👋 Je suis l'assistant de Steven. Prêt à mieux récupérer ? Dis-moi ce qu'il te faut.", "Hey champ 👋 I'm Steven's assistant. Ready to recover better? Tell me what you need."),
     choices: [
-      { label: "❓ Poser une question", key: null, val: null, next: "faq" },
-      { label: "📅 Réserver une séance", key: null, val: null, next: "start" }
+      { label: t("❓ Poser une question", "❓ Ask a question"), key: null, val: null, next: "faq" },
+      { label: t("📅 Réserver une séance", "📅 Book a session"), key: null, val: null, next: "start" }
     ]
   },
   faq: {
-    msg: "Dis-moi tout, je t'écoute 👇",
+    msg: t("Dis-moi tout, je t'écoute 👇", "Tell me everything, I'm listening 👇"),
     isFreeText: true
   },
   start: {
-    msg: "Tu veux quel type de massage ?",
+    msg: t("Tu veux quel type de massage ?", "Which type of massage do you want?"),
     choices: [
       { label: "💪 Deep Tissue", key: "type", val: "Deep Tissue", next: "format" },
-      { label: "🏃 Massage Sportif", key: "type", val: "Massage Sportif", next: "format" }
+      { label: t("🏃 Massage Sportif", "🏃 Sports Massage"), key: "type", val: t("Massage Sportif", "Sports Massage"), next: "format" }
     ]
   },
   format: {
-    msg: "Parfait. Tu préfères quelle formule ?",
-    choices: [
-      { label: "🏠 À domicile", key: "format", val: "à domicile", next: "duree" },
-      { label: "🛋️ En cabinet", key: "format", val: "en cabinet", next: "duree" },
-      { label: "🏋️ En salle", key: "format", val: "en salle", next: "salle" }
-    ]
+    msg: t("Parfait. Tu préfères quelle formule ?", "Great. Which option do you prefer?"),
+    // Le cabinet de Paris n'est pas proposé avec l'offre découverte.
+    choices: () => [
+      { label: t("🏠 À domicile", "🏠 At your home or hotel"), key: "format", val: FORMAT_DOMICILE, next: "duree" },
+      { label: t("🛋️ Cabinet Choisy-le-Roi", "🛋️ Choisy-le-Roi clinic"), key: "format", val: t("au cabinet de Choisy-le-Roi", "at the Choisy-le-Roi clinic"), next: "duree" },
+      { label: t("🛋️ Cabinet Paris 7e", "🛋️ Paris 7th clinic"), key: "format", val: FORMAT_PARIS, next: "duree" },
+      { label: t("🏋️ En salle", "🏋️ At the gym"), key: "format", val: t("en salle", "at the gym"), next: "salle" }
+    ].filter(c => !(c.val === FORMAT_PARIS && chatSel.offre === 'decouverte'))
   },
   date_domicile: {
-    msg: "Quelle date tu souhaites ?",
+    msg: t("Quelle date tu souhaites ?", "Which date would you like?"),
     isDateInput: true
   },
   duree: {
-    msg: "Et quelle durée ?",
+    msg: t("Et quelle durée ?", "And how long?"),
     choices: () => {
       const nextStep = "date_domicile"; // meme parcours date -> periode -> creneau pour domicile et cabinet
+      if (chatSel.format === FORMAT_PARIS) {
+        return [
+          { label: "1h · 100€", key: "duree", val: "1h (100€)", minutes: 60, next: nextStep },
+          { label: "1h30 · 150€", key: "duree", val: "1h30 (150€)", minutes: 90, next: nextStep },
+          { label: "2h · 200€", key: "duree", val: "2h (200€)", minutes: 120, next: nextStep }
+        ];
+      }
       const all = [
-        { label: "30 min · 40€", key: "duree", val: "30 min (40€) — cabinet uniquement", minutes: 30, next: nextStep },
+        { label: "30 min · 40€", key: "duree", val: t("30 min (40€) — cabinet uniquement", "30 min (40€), clinic only"), minutes: 30, next: nextStep },
         { label: "45 min · 60€", key: "duree", val: "45 min (60€)", minutes: 45, next: nextStep },
         { label: "1h · 80€", key: "duree", val: "1h (80€)", minutes: 60, next: nextStep },
         { label: "1h30 · 120€", key: "duree", val: "1h30 (120€)", minutes: 90, next: nextStep },
         { label: "2h · 160€", key: "duree", val: "2h (160€)", minutes: 120, next: nextStep }
       ];
       // 30 min reserve au cabinet uniquement (non rentable en deplacement, voir CONTEXT.md)
-      return chatSel.format === "à domicile" ? all.filter(c => c.minutes !== 30) : all;
+      return chatSel.format === FORMAT_DOMICILE ? all.filter(c => c.minutes !== 30) : all;
     }
   },
   salle: {
-    msg: "J'interviens dans 3 salles. Laquelle te correspond le mieux ?",
+    msg: t("J'interviens dans 3 salles. Laquelle te correspond le mieux ?", "I work in 3 gyms. Which one suits you best?"),
     choices: [
       { label: "On Air Ivry-sur-Seine (94)", key: "salle", val: "On Air Ivry-sur-Seine", next: "salle_confirm" },
       { label: "On Air La Ville-du-Bois (91)", key: "salle", val: "On Air La Ville-du-Bois", next: "salle_confirm" },
@@ -86,26 +106,26 @@ const flow = {
     ]
   },
   nom: {
-    msg: "Parfait, c'est à quel nom ?",
+    msg: t("Parfait, c'est à quel nom ?", "Great, what's your name?"),
     isTextInput: true,
     key: "nom",
-    placeholder: "Ton nom et prénom",
+    placeholder: t("Ton nom et prénom", "Your full name"),
     next: "email"
   },
   email: {
-    msg: "Ton email, pour que je t'envoie l'invitation dans ton agenda ?",
+    msg: t("Ton email, pour que je t'envoie l'invitation dans ton agenda ?", "Your email, so I can send you the calendar invitation?"),
     isTextInput: true,
     key: "email",
-    placeholder: "ton@email.com",
+    placeholder: t("ton@email.com", "you@email.com"),
     validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-    invalidMsg: "Ça ne ressemble pas à une adresse email valide, tu peux revérifier ?",
-    next: () => chatSel.format === "à domicile" ? "adresse" : "confirm"
+    invalidMsg: t("Ça ne ressemble pas à une adresse email valide, tu peux revérifier ?", "That doesn't look like a valid email address, can you double-check?"),
+    next: () => chatSel.format === FORMAT_DOMICILE ? "adresse" : "confirm"
   },
   adresse: {
-    msg: "Et ton adresse complète, pour que je sache où venir ?",
+    msg: t("Et ton adresse complète, pour que je sache où venir ?", "And your full address (home or hotel), so I know where to come?"),
     isTextInput: true,
     key: "adresse",
-    placeholder: "Numéro, rue, ville, code postal",
+    placeholder: t("Numéro, rue, ville, code postal", "Street number, street, city, postal code"),
     next: "confirm"
   }
 };
@@ -148,11 +168,13 @@ function openBookingChat(offre) {
   if (offre === 'decouverte') {
     chatSel.offre = 'decouverte';
     setTimeout(() => {
-      botMsg("Tu profites de l'offre découverte 🎁 : 1h de deep tissue ou sportif à 49€ au lieu de 80€, réservée à ta première séance.");
+      botMsg(t("Tu profites de l'offre découverte 🎁 : 1h de deep tissue ou sportif à 49€ au lieu de 80€, réservée à ta première séance.", "You're getting the discovery offer 🎁: 1h of deep tissue or sports massage for 49€ instead of 80€, reserved for your first session."));
       showStep('start');
     }, 300);
+  } else if (offre === 'tarif') {
+    showStep('start', t("Je te donne ton tarif en deux clics. Tu veux quel type de massage ?", "I'll give you your price in two clicks. Which type of massage do you want?"));
   } else {
-    showStep('start', "Salut champion, je vois que t'es prêt à mieux récupérer. Tu veux quel type de massage ?");
+    showStep('start', t("Salut champion, je vois que t'es prêt à mieux récupérer. Tu veux quel type de massage ?", "Hey champ, I see you're ready to recover better. Which type of massage do you want?"));
   }
 }
 
@@ -189,8 +211,8 @@ function appendBackButton(el) {
   const back = document.createElement('button');
   back.className = 'chat-btn chat-back-btn';
   back.innerHTML = '<svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  back.title = 'Retour';
-  back.setAttribute('aria-label', 'Retour');
+  back.title = BACK_LABEL;
+  back.setAttribute('aria-label', BACK_LABEL);
   back.onclick = goBack;
   el.appendChild(back);
 }
@@ -234,13 +256,13 @@ function renderFaqInputUI() {
   // doit pouvoir relire ce qu'il ecrit avant d'envoyer.
   const input = document.createElement('textarea');
   input.className = 'chat-input chat-textarea';
-  input.placeholder = 'Ta question...';
+  input.placeholder = t('Ta question...', 'Your question...');
   input.maxLength = 300;
   input.rows = 2;
 
   const sendBtn = document.createElement('button');
   sendBtn.className = 'chat-send-btn';
-  sendBtn.textContent = 'Envoyer';
+  sendBtn.textContent = SEND_LABEL;
   sendBtn.onclick = () => askFaq(input.value, sendBtn, input);
 
   // Entree envoie, Maj+Entree passe a la ligne : convention des messageries.
@@ -265,7 +287,7 @@ function renderFaqInputUI() {
   // doit donc exister sur cet ecran, pas seulement sur l'accueil du chat.
   const reserverBtn = document.createElement('button');
   reserverBtn.className = 'chat-btn';
-  reserverBtn.textContent = '📅 Réserver une séance';
+  reserverBtn.textContent = t('📅 Réserver une séance', '📅 Book a session');
   reserverBtn.onclick = () => { el.innerHTML = ''; showStep('start'); };
   el.appendChild(reserverBtn);
 
@@ -290,7 +312,7 @@ function renderTextInputUI(step) {
 
   const sendBtn = document.createElement('button');
   sendBtn.className = 'chat-send-btn';
-  sendBtn.textContent = 'Envoyer';
+  sendBtn.textContent = SEND_LABEL;
   sendBtn.onclick = () => submitTextStep(step, input.value);
 
   input.addEventListener('keydown', (e) => {
@@ -308,7 +330,7 @@ function submitTextStep(step, rawValue) {
   const value = (rawValue || '').trim();
   if (!value) return;
   if (step.validate && !step.validate(value)) {
-    botMsg(step.invalidMsg || "Ça ne semble pas correct, tu peux réessayer ?");
+    botMsg(step.invalidMsg || t("Ça ne semble pas correct, tu peux réessayer ?", "That doesn't look right, can you try again?"));
     return;
   }
   userMsg(value);
@@ -321,7 +343,7 @@ async function askFaq(rawQuestion, sendBtn, inputEl) {
   const question = (rawQuestion || '').trim();
   if (!question) return;
   if (Date.now() - lastAskAt < ASK_COOLDOWN_MS) {
-    botMsg("Patiente quelques secondes avant une nouvelle question 🙏");
+    botMsg(t("Patiente quelques secondes avant une nouvelle question 🙏", "Please wait a few seconds before asking another question 🙏"));
     return;
   }
   lastAskAt = Date.now();
@@ -333,24 +355,26 @@ async function askFaq(rawQuestion, sendBtn, inputEl) {
     const res = await fetch('/.netlify/functions/ask-faq', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question })
+      body: JSON.stringify({ question, lang: LANG })
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.answer) {
       botMsg(data.answer);
       renderFaqInputUI();
     } else {
-      botMsg(data.error || "Je n'ai pas pu répondre. Contacte Steven directement sur WhatsApp.");
-      waLink('Contacter sur WhatsApp', encodeURIComponent("Bonjour Steven, j'ai une question : " + question));
+      botMsg(data.error || t("Je n'ai pas pu répondre. Contacte Steven directement sur WhatsApp.", "I couldn't answer. Please contact Steven directly on WhatsApp."));
+      waLink(WA_LABEL, encodeURIComponent(t("Bonjour Steven, j'ai une question : ", "Hello Steven, I have a question: ") + question));
     }
   } catch (err) {
-    botMsg("Je n'ai pas pu répondre. Contacte Steven directement sur WhatsApp.");
-    waLink('Contacter sur WhatsApp', encodeURIComponent("Bonjour Steven, j'ai une question : " + question));
+    botMsg(t("Je n'ai pas pu répondre. Contacte Steven directement sur WhatsApp.", "I couldn't answer. Please contact Steven directly on WhatsApp."));
+    waLink(WA_LABEL, encodeURIComponent(t("Bonjour Steven, j'ai une question : ", "Hello Steven, I have a question: ") + question));
   }
 }
 
 // ─── Parcours domicile/cabinet : date precise choisie par le visiteur ───
-const PERIODE_LABELS = { matin: '🌅 Le matin', apresmidi: '☀️ L\'après-midi', soir: '🌙 Le soir' };
+const PERIODE_LABELS = LANG === 'en'
+  ? { matin: '🌅 Morning', apresmidi: '☀️ Afternoon', soir: '🌙 Evening' }
+  : { matin: '🌅 Le matin', apresmidi: '☀️ L\'après-midi', soir: '🌙 Le soir' };
 
 function renderDateInputUI() {
   const el = document.getElementById('chatChoices');
@@ -370,7 +394,7 @@ function renderDateInputUI() {
 
   const sendBtn = document.createElement('button');
   sendBtn.className = 'chat-send-btn';
-  sendBtn.textContent = 'Envoyer';
+  sendBtn.textContent = SEND_LABEL;
   sendBtn.onclick = () => checkDateAvailability(input.value);
 
   row.appendChild(input);
@@ -380,22 +404,22 @@ function renderDateInputUI() {
   const back = document.createElement('button');
   back.className = 'chat-btn chat-back-btn';
   back.innerHTML = '<svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  back.title = 'Retour';
-  back.setAttribute('aria-label', 'Retour');
+  back.title = BACK_LABEL;
+  back.setAttribute('aria-label', BACK_LABEL);
   back.onclick = goBack;
   el.appendChild(back);
 }
 
 async function checkDateAvailability(dateStr) {
   if (!dateStr) return;
-  const humanDate = capitalizeFirst(new Date(dateStr + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+  const humanDate = capitalizeFirst(new Date(dateStr + 'T00:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
   userMsg("📅 " + humanDate);
   document.getElementById('chatChoices').innerHTML = '';
-  botMsg("Je vérifie mes disponibilités...");
+  botMsg(t("Je vérifie mes disponibilités...", "Checking my availability..."));
 
   let data = null;
   try {
-    const res = await fetch('/.netlify/functions/get-availability?minutes=' + (chatSel.dureeMinutes || 60) + '&date=' + dateStr);
+    const res = await fetch('/.netlify/functions/get-availability?minutes=' + (chatSel.dureeMinutes || 60) + '&date=' + dateStr + '&lang=' + LANG);
     const json = await res.json().catch(() => ({}));
     if (res.ok) data = json;
   } catch (err) {
@@ -404,12 +428,12 @@ async function checkDateAvailability(dateStr) {
 
   if (!data) {
     const s = chatSel;
-    botMsg("Je n'arrive pas à vérifier mes disponibilités en direct. Contacte-moi sur WhatsApp 👇");
-    waLink('Contacter sur WhatsApp', encodeURIComponent(
-      "Bonjour Steven, je souhaite réserver une séance :\n" +
-      "- Type : " + s.type + "\n" +
-      "- Format : " + s.format + "\n" +
-      "- Durée : " + s.duree
+    botMsg(t("Je n'arrive pas à vérifier mes disponibilités en direct. Contacte-moi sur WhatsApp 👇", "I can't check my availability live right now. Contact me on WhatsApp 👇"));
+    waLink(WA_LABEL, encodeURIComponent(
+      t("Bonjour Steven, je souhaite réserver une séance :\n", "Hello Steven, I'd like to book a session:\n") +
+      t("- Type : ", "- Type: ") + s.type + "\n" +
+      t("- Format : ", "- Format: ") + s.format + "\n" +
+      t("- Durée : ", "- Duration: ") + s.duree
     ));
     return;
   }
@@ -418,7 +442,7 @@ async function checkDateAvailability(dateStr) {
     if (data.disponible) {
       chatSel._creneauxParPeriode = data.creneauxParPeriode;
       chatSel._jourChoisi = data.jour;
-      botMsg("Il y a de la dispo le " + data.jour + ". Tu préfères quel moment ?");
+      botMsg(t("Il y a de la dispo le " + data.jour + ". Tu préfères quel moment ?", "There's availability on " + data.jour + ". Which time of day do you prefer?"));
       renderPeriodeChoices();
     } else {
       renderDateIndisponible(data);
@@ -442,8 +466,8 @@ function renderPeriodeChoices() {
   const back = document.createElement('button');
   back.className = 'chat-btn chat-back-btn';
   back.innerHTML = '<svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  back.title = 'Retour';
-  back.setAttribute('aria-label', 'Retour');
+  back.title = BACK_LABEL;
+  back.setAttribute('aria-label', BACK_LABEL);
   back.onclick = () => renderDateInputUI();
   el.appendChild(back);
 }
@@ -452,21 +476,21 @@ function renderCreneauxPeriode(cle) {
   userMsg(PERIODE_LABELS[cle]);
   document.getElementById('chatChoices').innerHTML = '';
   setTimeout(() => {
-    botMsg("Quel créneau ?");
+    botMsg(t("Quel créneau ?", "Which time slot?"));
     const el = document.getElementById('chatChoices');
     const jour = chatSel._jourChoisi;
     chatSel._creneauxParPeriode[cle].forEach((slot) => {
       const btn = document.createElement('button');
       btn.className = 'chat-btn';
-      btn.textContent = "🕐 " + slot;
-      btn.onclick = () => pick({ key: "creneau", val: jour + " à " + slot, next: "nom", label: "🕐 " + slot });
+      btn.textContent = "🕐 " + fmtSlot(slot);
+      btn.onclick = () => pick({ key: "creneau", val: jour + t(" à ", " at ") + fmtSlot(slot), next: "nom", label: "🕐 " + fmtSlot(slot) });
       el.appendChild(btn);
     });
     const back = document.createElement('button');
     back.className = 'chat-btn chat-back-btn';
     back.innerHTML = '<svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    back.title = 'Retour';
-    back.setAttribute('aria-label', 'Retour');
+    back.title = BACK_LABEL;
+    back.setAttribute('aria-label', BACK_LABEL);
     back.onclick = () => renderPeriodeChoices();
     el.appendChild(back);
   }, 300);
@@ -478,13 +502,13 @@ function choisirJourAlternatif(alt) {
   userMsg("📅 " + alt.jour);
   document.getElementById('chatChoices').innerHTML = '';
   setTimeout(() => {
-    botMsg("Tu préfères quel moment ?");
+    botMsg(t("Tu préfères quel moment ?", "Which time of day do you prefer?"));
     renderPeriodeChoices();
   }, 300);
 }
 
 function renderDateIndisponible(data) {
-  botMsg("Pas de dispo le " + data.jour + (data.alternatives.length ? ". Voici les jours juste à côté :" : ", ni les jours juste à côté."));
+  botMsg(t("Pas de dispo le " + data.jour + (data.alternatives.length ? ". Voici les jours juste à côté :" : ", ni les jours juste à côté."), "No availability on " + data.jour + (data.alternatives.length ? ". Here are the nearby days:" : ", nor on the days right next to it.")));
   setTimeout(() => {
     const el = document.getElementById('chatChoices');
     el.innerHTML = '';
@@ -497,14 +521,14 @@ function renderDateIndisponible(data) {
     });
     const autreDate = document.createElement('button');
     autreDate.className = 'chat-btn';
-    autreDate.textContent = '📆 Choisir une autre date';
+    autreDate.textContent = t('📆 Choisir une autre date', '📆 Pick another date');
     autreDate.onclick = () => renderDateInputUI();
     el.appendChild(autreDate);
     const back = document.createElement('button');
     back.className = 'chat-btn chat-back-btn';
     back.innerHTML = '<svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M6 2 1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    back.title = 'Retour';
-    back.setAttribute('aria-label', 'Retour');
+    back.title = BACK_LABEL;
+    back.setAttribute('aria-label', BACK_LABEL);
     back.onclick = goBack;
     el.appendChild(back);
   }, 300);
@@ -536,11 +560,11 @@ function pick(choice) {
 
   if (choice.next === 'salle_confirm') {
     setTimeout(() => {
-      botMsg("Je t'envoie ça à Steven directement 👇");
+      botMsg(t("Je t'envoie ça à Steven directement 👇", "I'm sending this to Steven directly 👇"));
       const waMsg = encodeURIComponent(
-        "Bonjour Steven, je suis intéressé(e) par l'événement en salle de sport chez " + chatSel.salle + "."
+        t("Bonjour Steven, je suis intéressé(e) par l'événement en salle de sport chez ", "Hello Steven, I'm interested in the gym event at ") + chatSel.salle + "."
       );
-      waLink("Contacter sur WhatsApp", waMsg);
+      waLink(WA_LABEL, waMsg);
     }, 300);
     return;
   }
@@ -551,7 +575,12 @@ function pick(choice) {
   if (choice.next === 'duree' && chatSel.offre === 'decouverte') {
     chatSel.duree = '1h';
     chatSel.dureeMinutes = 60;
-    showStep('date_domicile', "Ta séance découverte dure 1h. Quelle date tu souhaites ?");
+    showStep('date_domicile', t("Ta séance découverte dure 1h. Quelle date tu souhaites ?", "Your discovery session lasts 1h. Which date would you like?"));
+    return;
+  }
+
+  if (choice.next === 'duree' && chatSel.format === FORMAT_PARIS) {
+    showStep('duree', t("À Paris, la durée réservée comprend ton installation et le rhabillage. Quelle durée ?", "In Paris, the booked time includes setting up and getting dressed. How long?"));
     return;
   }
 
@@ -561,27 +590,30 @@ function pick(choice) {
 function showConfirm() {
   const s = chatSel;
   setTimeout(() => {
-    botMsg("Voici ta demande :");
+    botMsg(t("Voici ta demande :", "Here is your request:"));
     setTimeout(() => {
-      let recap = (s.offre === 'decouverte' ? "🎁 Offre découverte — 49€\n" : "") +
+      let recap = (s.offre === 'decouverte' ? t("🎁 Offre découverte — 49€\n", "🎁 Discovery offer — 49€\n") : "") +
         s.nom + "\n" + s.email + (s.adresse ? "\n" + s.adresse : "") +
         "\n\n" + s.type + " · " + s.format + " · " + s.duree +
-        "\nCréneau : " + s.creneau;
+        t("\nCréneau : ", "\nSlot: ") + s.creneau;
       botMsg(recap);
+      if (s.format === FORMAT_PARIS) {
+        botMsg(t("Au cabinet de Paris, un acompte de 30€ confirme la séance, remboursé si tu annules au moins 48h avant. Le créneau reste à confirmer selon la disponibilité de la salle.", "At the Paris clinic, a 30€ deposit confirms the session, refunded if you cancel at least 48h ahead. The slot is subject to room availability."));
+      }
       setTimeout(() => {
-        botMsg("Je t'envoie ça à Steven directement 👇");
+        botMsg(t("Je t'envoie ça à Steven directement 👇", "I'm sending this to Steven directly 👇"));
         const waMsg = encodeURIComponent(
-          (s.offre === 'decouverte' ? "🎁 Offre découverte (1h à 49€) :\n" : "") +
-          "Bonjour Steven, je souhaite réserver une séance :\n" +
-          "- Nom : " + s.nom + "\n" +
-          "- Email : " + s.email + "\n" +
-          "- Type : " + s.type + "\n" +
-          "- Format : " + s.format + "\n" +
-          (s.adresse ? "- Adresse : " + s.adresse + "\n" : "") +
-          "- Durée : " + s.duree + "\n" +
-          "- Créneau souhaité : " + s.creneau
+          (s.offre === 'decouverte' ? t("🎁 Offre découverte (1h à 49€) :\n", "🎁 Discovery offer (1h for 49€):\n") : "") +
+          t("Bonjour Steven, je souhaite réserver une séance :\n", "Hello Steven, I'd like to book a session:\n") +
+          t("- Nom : ", "- Name: ") + s.nom + "\n" +
+          "- Email: " + s.email + "\n" +
+          t("- Type : ", "- Type: ") + s.type + "\n" +
+          t("- Format : ", "- Format: ") + s.format + "\n" +
+          (s.adresse ? t("- Adresse : ", "- Address: ") + s.adresse + "\n" : "") +
+          t("- Durée : ", "- Duration: ") + s.duree + "\n" +
+          t("- Créneau souhaité : ", "- Preferred slot: ") + s.creneau
         );
-        waLink("Finaliser sur WhatsApp →", waMsg);
+        waLink(t("Finaliser sur WhatsApp →", "Finish on WhatsApp →"), waMsg);
       }, 500);
     }, 500);
   }, 300);

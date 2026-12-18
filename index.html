@@ -43,9 +43,12 @@
 
   <!-- SEO -->
   <title>Massage Sportif & Deep Tissue | Steven Therapy | Paris & Île-de-France</title>
-  <meta name="description" content="Massage sportif et deep tissue à domicile à Paris & Île-de-France ou en cabinet à Choisy-le-Roi. Formé par Marius Malarme, champion d'Europe. 49 avis 5 étoiles.">
+  <meta name="description" content="Massage sportif et deep tissue à domicile à Paris & Île-de-France ou en cabinet à Choisy-le-Roi. Formé par Marius Malarme, champion d'Europe. 51 avis 5 étoiles.">
   <meta name="keywords" content="massage sportif Paris, deep tissue Paris, masseur sportif Île-de-France, massage à domicile Paris, récupération musculaire">
   <link rel="canonical" href="https://steventherapy.fr/">
+  <link rel="alternate" hreflang="fr" href="https://steventherapy.fr/">
+  <link rel="alternate" hreflang="en" href="https://steventherapy.fr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://steventherapy.fr/">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Steven Therapy — Massage Sportif & Deep Tissue">
@@ -86,7 +89,7 @@
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5",
-      "reviewCount": "49"
+      "reviewCount": "51"
     },
     "review": [
       {
@@ -216,7 +219,7 @@
           "name": "Séance 1h30",
           "price": "120",
           "priceCurrency": "EUR",
-          "description": "Corps entier, le format le plus choisi.",
+          "description": "Corps entier.",
           "itemOffered": { "@type": "Service", "name": "Massage deep tissue ou sportif 1h30", "serviceType": "Massage sportif" }
         },
         {
@@ -252,7 +255,7 @@
       --blanc: #FDFCF8;
       --gris: #1a1a18;
       --gris-texte: #8a8a7a;
-      --violet: #9B7FD4;
+      --violet: #B026FF;
     }
 
     html {
@@ -308,8 +311,8 @@
       background: rgba(10, 10, 8, 0.95);
       backdrop-filter: blur(10px);
       padding: 14px 0;
-      border-bottom: 1px solid rgba(155, 127, 212, 0.3);
-      box-shadow: 0 4px 24px rgba(155, 127, 212, 0.25);
+      border-bottom: 1px solid rgba(176, 38, 255, 0.2);
+      box-shadow: 0 4px 24px rgba(176, 38, 255, 0.15);
     }
 
     nav .container {
@@ -349,6 +352,14 @@
       padding-bottom: 2px;
     }
 
+    /* Lien vers la version anglaise : petit drapeau britannique */
+    .nav-links a.nav-lang { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-links a.nav-lang::before {
+      content: '';
+      width: 20px; height: 11px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2060%2030%27%3E%3Cpath%20fill%3D%27%23012169%27%20d%3D%27M0%200h60v30H0z%27%2F%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20d%3D%27M0%200l60%2030M60%200L0%2030%27%2F%3E%3Cpath%20stroke%3D%27%23C8102E%27%20stroke-width%3D%273%27%20d%3D%27M0%200l60%2030M60%200L0%2030%27%2F%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20d%3D%27M30%200v30M0%2015h60%27%2F%3E%3Cpath%20stroke%3D%27%23C8102E%27%20stroke-width%3D%276%27%20d%3D%27M30%200v30M0%2015h60%27%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
+    }
+
     .nav-cta {
       background: var(--or);
       color: var(--noir) !important;
@@ -357,24 +368,51 @@
       margin-left: 36px;
       transition: background 0.2s !important;
       position: relative;
-      overflow: hidden;
+      isolation: isolate;
       border: none;
       cursor: pointer;
       font-family: inherit;
       font-size: inherit;
     }
 
-    .nav-cta::after {
+    /* CTA : de temps en temps, une bordure néon violette fait un tour du bouton (cycle 6 s, visible environ 2 s) */
+    @property --cta-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes cta-ring {
+      0%   { --cta-a: 0deg; opacity: 0; }
+      4%   { opacity: 1; }
+      28%  { opacity: 1; }
+      33%  { --cta-a: 360deg; opacity: 0; }
+      100% { --cta-a: 360deg; opacity: 0; }
+    }
+    .nav-cta,
+    .nav-mobile-cta { overflow: visible; isolation: isolate; }
+    .nav-cta::before,
+    .nav-mobile-cta::before {
       content: '';
       position: absolute;
-      top: 0; left: 0;
-      width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%);
-      animation: cta-shimmer 4s ease-in-out infinite 1.5s;
+      inset: -1.5px;
+      z-index: -2;
+      pointer-events: none;
+      background: conic-gradient(from var(--cta-a), transparent 0 50%, #B026FF 72%, #fff 88%, transparent 100%);
+      filter: drop-shadow(0 0 2px #B026FF);
+      opacity: 0;
+      animation: cta-ring 6s linear infinite 1.5s;
+      transition: filter 0.2s;
     }
-
-    .nav-cta:hover { background: var(--or-clair) !important; color: var(--noir) !important; }
-    .nav-cta:hover::after { animation: none; }
+    .nav-cta::after,
+    .nav-mobile-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: inherit;
+    }
+    .nav-cta:hover::before,
+    .nav-mobile-cta:hover::before { filter: drop-shadow(0 0 5px #B026FF); }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-cta::before, .nav-mobile-cta::before { animation: none; }
+    }
+    .nav-cta:hover { background: var(--or-clair) !important; }
 
     .nav-burger {
       display: none;
@@ -390,12 +428,6 @@
       transition: 0.3s;
     }
 
-    @keyframes cta-shimmer {
-      0%   { transform: translateX(-167%); }
-      30%  { transform: translateX(233%); }
-      100% { transform: translateX(233%); }
-    }
-
     .nav-mobile-cta {
       display: none;
       background: var(--or);
@@ -408,23 +440,12 @@
       white-space: nowrap;
       transition: background 0.2s;
       position: relative;
-      overflow: hidden;
       border: none;
       cursor: pointer;
       font-family: inherit;
     }
 
-    .nav-mobile-cta::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%);
-      animation: cta-shimmer 4s ease-in-out infinite 1.5s;
-    }
-
     .nav-mobile-cta:hover { background: var(--or-clair); }
-    .nav-mobile-cta:hover::after { animation: none; }
 
     /* ─── HERO ─── */
     #hero {
@@ -996,6 +1017,12 @@
       margin: 0 auto;
     }
 
+    /* Tarifs : un prix d'appel par lieu, le détail passe par l'assistant */
+    .tarif-des { display: block; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,252,248,0.55); text-align: right; white-space: nowrap; }
+    .tarif-note { font-size: 13px; line-height: 1.6; color: rgba(253,252,248,0.55); margin-top: 16px; }
+    .tarif-note a { color: var(--or); }
+    .btn-tarif { width: 100%; justify-content: center; margin-top: 24px; }
+
     .tarif-block {
       background: var(--noir);
       padding: 48px 40px;
@@ -1429,8 +1456,8 @@
 
     .article-cat {
       display: inline-block;
-      background: rgba(155,127,212,0.12);
-      color: #9B7FD4;
+      background: rgba(176, 38, 255,0.12);
+      color: #B026FF;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.2em;
@@ -1568,19 +1595,6 @@
       margin-bottom: 40px;
     }
 
-    .zone-cabinet {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 40px;
-      align-items: stretch;
-      padding: 28px;
-      background: var(--noir);
-      border-left: 3px solid var(--or);
-    }
-
-    .zone-cabinet .contact-map { min-height: 320px; }
-    .zone-cabinet .contact-map iframe { height: 100%; min-height: 320px; }
-
     .zone-autres {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1612,30 +1626,10 @@
       line-height: 1.7;
     }
 
-    .contact-cabinet-access {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .contact-cabinet-access p {
-      font-size: 14px;
-      color: rgba(253,252,248,0.5);
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .contact-map {
-      overflow: hidden;
-    }
-
-    .contact-map iframe {
-      display: block;
-      width: 100%;
-      height: 280px;
-      border: 0;
-    }
+    .zone-cabinets { margin-top: 0; }
+    .zone-cabinets .zone-carte { display: flex; flex-direction: column; }
+    .zone-cabinets .zone-adresse { margin-bottom: 14px; }
+    .zone-lien { margin-top: 18px; align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--or); text-decoration: none; border-bottom: 1px solid var(--or); padding-bottom: 3px; }
 
     .contact-cta-block {
       background: var(--gris);
@@ -1907,7 +1901,6 @@
       .apropos-text-scroll::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.4); border-radius: 2px; }
       .avis-card { flex: 0 0 85vw; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-      .zone-cabinet { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
       .zone-autres { grid-template-columns: 1fr; gap: 16px; }
       .contact-cta-block { position: static; }
     }
@@ -2106,6 +2099,7 @@
         <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="blog.html">Blog</a></li>
+        <li><a href="en/index.html" class="nav-lang" hreflang="en" lang="en">EN</a></li>
       </ul>
       <button type="button" class="nav-cta" onclick="openBookingChat();">Prendre RDV</button>
       <button type="button" class="nav-mobile-cta" onclick="openBookingChat();">Réserver</button>
@@ -2129,12 +2123,12 @@
         <p class="hero-subtitle-light">À domicile · En cabinet · En salle de sport</p>
         <div class="hero-stats">
           <div>
-            <div class="hero-stat-value"><span class="count-up" data-target="49">49</span></div>
+            <div class="hero-stat-value"><span class="count-up" data-target="51">51</span></div>
             <div class="hero-stat-label">Avis 5 étoiles</div>
           </div>
           <div>
             <div class="hero-stat-value"><span class="count-up" data-target="100">100</span>+</div>
-            <div class="hero-stat-label">Patients accompagnés</div>
+            <div class="hero-stat-label">Sportifs accompagnés</div>
           </div>
           <div>
             <div class="hero-stat-value"><span class="count-up" data-target="130">130</span>+</div>
@@ -2316,12 +2310,12 @@
         <div class="etape-item">
           <div class="etape-icon">💬</div>
           <div class="etape-title">RÉSERVATION EN LIGNE</div>
-          <p class="etape-text">Tu réserves sur le site via le chatbot, je confirme le créneau, tu paies un acompte de 10€ pour réserver ta séance.</p>
+          <p class="etape-text">Tu réserves sur le site via le chatbot, je confirme le créneau, tu paies un acompte pour réserver ta séance (10€, ou 30€ au cabinet de Paris).</p>
         </div>
         <div class="etape-item">
           <div class="etape-icon">📍</div>
           <div class="etape-title">JE ME DÉPLACE OU TU VIENS</div>
-          <p class="etape-text">Je me déplace chez toi avec le matériel nécessaire ou tu viens à mon cabinet à Choisy-le-Roi (94).</p>
+          <p class="etape-text">Je me déplace chez toi avec le matériel nécessaire ou tu viens à mon cabinet, à Choisy-le-Roi (94) ou à Paris 7e.</p>
         </div>
         <div class="etape-item">
           <div class="etape-icon">🗣️</div>
@@ -2377,7 +2371,7 @@
               </div>
               <div class="credential">
                 <div class="credential-icon">⭐</div>
-                <div class="credential-text"><strong>49 avis 5 étoiles</strong><br>Sur Google Business</div>
+                <div class="credential-text"><strong>51 avis 5 étoiles</strong><br>Sur Google Business</div>
               </div>
             </div>
           </div>
@@ -2392,13 +2386,13 @@
       <div class="avis-header">
         <div>
           <div class="section-label">Ce qu'ils disent</div>
-          <h2 class="section-title"><span class="count-up" data-target="49">49</span> avis <span>5 étoiles.</span></h2>
+          <h2 class="section-title"><span class="count-up" data-target="51">51</span> avis <span>5 étoiles.</span></h2>
         </div>
         <div class="avis-score">
           <div class="avis-score-value">5.0</div>
           <div>
             <div class="avis-stars">★★★★★</div>
-            <div class="avis-count">49 avis Google vérifiés</div>
+            <div class="avis-count">51 avis Google vérifiés</div>
           </div>
         </div>
       </div>
@@ -2519,58 +2513,42 @@
 
       <div class="tarifs-grid">
         <div class="tarif-block">
-          <h3 class="tarif-block-title">Cabinet &amp; Domicile</h3>
           <ul class="tarif-list">
             <li class="tarif-item">
               <div>
-                <div class="tarif-duree">30 minutes <span style="font-size:10px;color:rgba(253,252,248,0.55);margin-left:6px;">Cabinet uniquement</span></div>
-                <div class="tarif-prestation">Deep tissue ciblé — une zone du corps</div>
+                <div class="tarif-duree">Cabinet de Choisy-le-Roi</div>
+                <div class="tarif-prestation">10 Avenue Victor Hugo (94) · dès 30 minutes</div>
               </div>
-              <div class="tarif-prix">40€</div>
+              <div class="tarif-prix"><span class="tarif-des">à partir de</span>40€</div>
             </li>
             <li class="tarif-item">
               <div>
-                <div class="tarif-duree">45 minutes</div>
-                <div class="tarif-prestation">Deep tissue ciblé — une zone du corps</div>
+                <div class="tarif-duree">À domicile</div>
+                <div class="tarif-prestation">Paris et Île-de-France · dès 45 minutes, hors déplacement</div>
               </div>
-              <div class="tarif-prix">60€</div>
+              <div class="tarif-prix"><span class="tarif-des">à partir de</span>60€</div>
             </li>
             <li class="tarif-item">
               <div>
-                <div class="tarif-duree">1 heure</div>
-                <div class="tarif-prestation">Deep tissue ou sportif</div>
+                <div class="tarif-duree">Cabinet de Paris 7e</div>
+                <div class="tarif-prestation">3 rue Valadon (75) · dès 1 heure</div>
               </div>
-              <div class="tarif-prix">80€</div>
-            </li>
-            <li class="tarif-item">
-              <div>
-                <div class="tarif-duree">1h30</div>
-                <div class="tarif-prestation">Deep tissue ou sportif</div>
-              </div>
-              <div class="tarif-prix">120€</div>
-            </li>
-            <li class="tarif-item">
-              <div>
-                <div class="tarif-duree">2 heures</div>
-                <div class="tarif-prestation">Deep tissue ou sportif corps entier</div>
-              </div>
-              <div class="tarif-prix">160€</div>
+              <div class="tarif-prix"><span class="tarif-des">à partir de</span>100€</div>
             </li>
           </ul>
+          <p class="tarif-note">À Paris, la durée réservée comprend ton installation et le rhabillage.</p>
           <div class="tarif-offre">
             <div>
               <div class="tarif-offre-label">Offre découverte</div>
-              <div class="tarif-offre-desc">1h, première séance uniquement</div>
+              <div class="tarif-offre-desc">1h, première séance, hors cabinet de Paris</div>
             </div>
             <div>
               <div class="tarif-offre-prix">49€</div>
               <div class="tarif-offre-ancien">80€</div>
             </div>
           </div>
-          <p class="tarif-block-subtitle" style="margin-top: 24px;">Hors frais de déplacement + stationnement facturé au réel</p>
-          <p class="deplacement-note">
-            <strong>Frais de déplacement :</strong> Offert (&lt;10km) · +5€ (&lt;25km) · +10€ (&lt;50km) · +15€ (&lt;75km) · +20€ (&lt;100km)
-          </p>
+          <button type="button" class="btn-primary btn-tarif" onclick="openBookingChat('tarif');">Voir mes tarifs</button>
+          <p class="tarif-note">Le détail des tarifs et des frais de déplacement est dans la <a href="faq.html">FAQ</a>.</p>
         </div>
 
       </div>
@@ -2603,7 +2581,7 @@
         </details>
         <details class="faq-teaser-item">
           <summary>Es-tu certifié ?<span class="faq-teaser-icon"></span></summary>
-          <p class="faq-teaser-answer">Oui, formé par Marius Malarme, champion d'Europe de massage 2022 et 2025. En activité depuis janvier 2026, avec 49 avis 5 étoiles sur Google.</p>
+          <p class="faq-teaser-answer">Oui, formé par Marius Malarme, champion d'Europe de massage 2022 et 2025. En activité depuis janvier 2026, avec 51 avis 5 étoiles sur Google.</p>
         </details>
         <details class="faq-teaser-item">
           <summary>Le deep tissue, ça fait mal ?<span class="faq-teaser-icon"></span></summary>
@@ -2676,17 +2654,18 @@
         <h2 class="section-title">Zone d'<span>intervention</span></h2>
       </div>
 
-      <div class="zone-cabinet">
-        <div class="contact-map" id="contactMap">
-          <iframe src="https://www.google.com/maps?q=10+Avenue+Victor+Hugo,+94600+Choisy-le-Roi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Localisation du cabinet Steven Therapy, 10 Avenue Victor Hugo, 94600 Choisy-le-Roi"></iframe>
-        </div>
-        <div class="zone-cabinet-infos">
-          <div class="zone-label">Cabinet</div>
+      <div class="zone-autres zone-cabinets">
+        <div class="zone-carte">
+          <div class="zone-label">Cabinet de Choisy-le-Roi</div>
           <div class="zone-adresse"><strong style="color: var(--blanc)">10 Avenue Victor Hugo, 94600 Choisy-le-Roi</strong></div>
-          <div class="contact-cabinet-access">
-            <p><strong style="color: var(--blanc)">🚆 En transport</strong> : RER C (arrêt Choisy-le-Roi) ou tramway T9 (arrêt Rouget de Lisle), à quelques minutes à pied du cabinet. Le TVM et plusieurs lignes de bus (103, 183, 185, 393, 182, 282, 483, Choisybus) desservent aussi le quartier.</p>
-            <p><strong style="color: var(--blanc)">🚗 En voiture</strong> : Choisy-le-Roi est traversée directement par l'A86. L'A6 est à quelques minutes par Fresnes, et l'A4 un peu plus loin vers Créteil.</p>
-          </div>
+          <p class="contact-zone-text">RER C (Choisy-le-Roi) ou tram T9 (Rouget de Lisle).<br>En voiture par l'A86.</p>
+          <a class="zone-lien" href="https://www.google.com/maps/search/?api=1&amp;query=10+Avenue+Victor+Hugo+94600+Choisy-le-Roi" target="_blank" rel="noopener">Ouvrir dans Maps</a>
+        </div>
+        <div class="zone-carte">
+          <div class="zone-label">Cabinet de Paris 7e</div>
+          <div class="zone-adresse"><strong style="color: var(--blanc)">3 Rue Valadon, 75007 Paris</strong></div>
+          <p class="contact-zone-text">Métro École Militaire (ligne 8).<br>Séances de 1h à 2h, sur rendez-vous.</p>
+          <a class="zone-lien" href="https://www.google.com/maps/search/?api=1&amp;query=3+Rue+Valadon+75007+Paris" target="_blank" rel="noopener">Ouvrir dans Maps</a>
         </div>
       </div>
 

@@ -32,16 +32,20 @@
     fbq('track', 'PageView');
   }
 
+  var EN = document.documentElement.lang === 'en';
+
   function buildBanner() {
     var banner = document.createElement('div');
     banner.id = 'cookie-banner';
     banner.innerHTML =
       '<div class="cookie-banner-inner">' +
-      '<p class="cookie-banner-text">Ce site utilise des cookies de mesure d\'audience et publicitaires (Google Analytics, Meta). ' +
-      '<a href="confidentialite.html">En savoir plus</a></p>' +
+      '<p class="cookie-banner-text">' + (EN
+        ? 'This site uses audience measurement and advertising cookies (Google Analytics, Meta). '
+        : 'Ce site utilise des cookies de mesure d\'audience et publicitaires (Google Analytics, Meta). ') +
+      '<a href="' + (EN ? '../' : '') + 'confidentialite.html">' + (EN ? 'Learn more (in French)' : 'En savoir plus') + '</a></p>' +
       '<div class="cookie-banner-actions">' +
-      '<button type="button" id="cookie-refuse" class="cookie-btn cookie-btn-secondary">Refuser</button>' +
-      '<button type="button" id="cookie-accept" class="cookie-btn cookie-btn-primary">Accepter</button>' +
+      '<button type="button" id="cookie-refuse" class="cookie-btn cookie-btn-secondary">' + (EN ? 'Decline' : 'Refuser') + '</button>' +
+      '<button type="button" id="cookie-accept" class="cookie-btn cookie-btn-primary">' + (EN ? 'Accept' : 'Accepter') + '</button>' +
       '</div></div>';
     document.body.appendChild(banner);
 

@@ -77,6 +77,7 @@ exports.handler = async (event) => {
   // Le visiteur choisit une date precise (domicile ou cabinet), on verifie cette date-la,
   // et si rien n'est libre on regarde J-1/J+1 comme alternatives proches.
   const requestedDate = (event.queryStringParameters || {}).date;
+  const locale = (event.queryStringParameters || {}).lang === 'en' ? 'en' : 'fr'; // libelles des jours (page /en/)
   if (!requestedDate) {
     return jsonResponse(400, { error: 'Date requise' });
   }
@@ -117,7 +118,7 @@ exports.handler = async (event) => {
     const earliestAllowed = now.plus({ hours: MIN_LEAD_HOURS }).toMillis();
 
     const targetSlots = computeFreeSlotsForDay(now, dayOffset, minutes, paddedBusy, earliestAllowed);
-    const targetLabel = capitalize(targetDay.setLocale('fr').toFormat('cccc d MMMM'));
+    const targetLabel = capitalize(targetDay.setLocale(locale).toFormat('cccc d MMMM'));
 
     if (targetSlots.length) {
       return jsonResponse(200, { disponible: true, jour: targetLabel, creneauxParPeriode: groupByPeriode(targetSlots) });
@@ -130,7 +131,7 @@ exports.handler = async (event) => {
       if (altSlots.length) {
         const altDay = now.plus({ days: altOffset }).startOf('day');
         alternatives.push({
-          jour: capitalize(altDay.setLocale('fr').toFormat('cccc d MMMM')),
+          jour: capitalize(altDay.setLocale(locale).toFormat('cccc d MMMM')),
           creneauxParPeriode: groupByPeriode(altSlots),
         });
       }
