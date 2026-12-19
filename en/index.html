@@ -154,9 +154,9 @@
       {
         "@type": "Offer",
         "name": "Discovery offer",
-        "price": "49",
+        "price": "59",
         "priceCurrency": "EUR",
-        "description": "1 hour of deep tissue or sports massage for 49€ instead of 80€, for the very first session only. Travel fees not included."
+        "description": "1 hour of deep tissue or sports massage for 59€ instead of 80€, for the very first session only. Travel fees not included."
       },
       {
         "@type": "Offer",
@@ -315,6 +315,15 @@
       padding-bottom: 2px;
     }
 
+    /* Lien vers la version francaise : petit drapeau */
+    .nav-links a.nav-lang { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-links a.nav-lang::before {
+      content: '';
+      width: 20px; height: 13px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%203%202%27%3E%3Cpath%20fill%3D%27%23002395%27%20d%3D%27M0%200h1v2H0z%27%2F%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M1%200h1v2H1z%27%2F%3E%3Cpath%20fill%3D%27%23ED2939%27%20d%3D%27M2%200h1v2H2z%27%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
+      outline: 1px solid rgba(255,255,255,0.18);
+    }
+
     .nav-cta {
       background: var(--or);
       color: var(--noir) !important;
@@ -323,24 +332,51 @@
       margin-left: 36px;
       transition: background 0.2s !important;
       position: relative;
-      overflow: hidden;
+      isolation: isolate;
       border: none;
       cursor: pointer;
       font-family: inherit;
       font-size: inherit;
     }
 
-    .nav-cta::after {
+    /* CTA : de temps en temps, une bordure néon violette fait un tour du bouton (cycle 6 s, visible environ 2 s) */
+    @property --cta-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes cta-ring {
+      0%   { --cta-a: 0deg; opacity: 0; }
+      4%   { opacity: 1; }
+      28%  { opacity: 1; }
+      33%  { --cta-a: 360deg; opacity: 0; }
+      100% { --cta-a: 360deg; opacity: 0; }
+    }
+    .nav-cta,
+    .nav-mobile-cta { overflow: visible; isolation: isolate; }
+    .nav-cta::before,
+    .nav-mobile-cta::before {
       content: '';
       position: absolute;
-      top: 0; left: 0;
-      width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(176,38,255,0.55) 50%, transparent 80%);
-      animation: cta-shimmer 2.5s ease-in-out infinite 1s;
+      inset: -1.5px;
+      z-index: -2;
+      pointer-events: none;
+      background: conic-gradient(from var(--cta-a), transparent 0 50%, #B026FF 72%, #fff 88%, transparent 100%);
+      filter: drop-shadow(0 0 2px #B026FF);
+      opacity: 0;
+      animation: cta-ring 6s linear infinite 1.5s;
+      transition: filter 0.2s;
     }
-
-    .nav-cta:hover { background: var(--or-clair) !important; color: var(--noir) !important; }
-    .nav-cta:hover::after { animation: none; }
+    .nav-cta::after,
+    .nav-mobile-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: inherit;
+    }
+    .nav-cta:hover::before,
+    .nav-mobile-cta:hover::before { filter: drop-shadow(0 0 5px #B026FF); }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-cta::before, .nav-mobile-cta::before { animation: none; }
+    }
+    .nav-cta:hover { background: var(--or-clair) !important; }
 
     .nav-burger {
       display: none;
@@ -356,12 +392,6 @@
       transition: 0.3s;
     }
 
-    @keyframes cta-shimmer {
-      0%   { transform: translateX(-167%); }
-      30%  { transform: translateX(233%); }
-      100% { transform: translateX(233%); }
-    }
-
     .nav-mobile-cta {
       display: none;
       background: var(--or);
@@ -374,23 +404,12 @@
       white-space: nowrap;
       transition: background 0.2s;
       position: relative;
-      overflow: hidden;
       border: none;
       cursor: pointer;
       font-family: inherit;
     }
 
-    .nav-mobile-cta::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(176,38,255,0.55) 50%, transparent 80%);
-      animation: cta-shimmer 2.5s ease-in-out infinite 1s;
-    }
-
     .nav-mobile-cta:hover { background: var(--or-clair); }
-    .nav-mobile-cta:hover::after { animation: none; }
 
     /* ─── HERO ─── */
     #hero {
@@ -2042,7 +2061,7 @@
         <li><a href="#apropos">About</a></li>
         <li><a href="#avis">Reviews</a></li>
         <li><a href="#tarifs">Prices</a></li>
-        <li><a href="../index.html" hreflang="fr" lang="fr">FR</a></li>
+        <li><a href="../index.html" class="nav-lang" hreflang="fr" lang="fr">FR</a></li>
       </ul>
       <button type="button" class="nav-cta" onclick="openBookingChat();">Book now</button>
       <button type="button" class="nav-mobile-cta" onclick="openBookingChat();">Book</button>
@@ -2081,7 +2100,7 @@
         <br>
         <div class="hero-actions">
           <button type="button" class="btn-primary btn-offre" onclick="openBookingChat('decouverte');">
-            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">49€</span>
+            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">59€</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <button type="button" class="btn-secondary" onclick="openBookingChat();">Book a session</button>
@@ -2279,7 +2298,7 @@
 
       <div style="text-align: center; margin-top: 40px;">
         <button type="button" class="btn-primary btn-offre" onclick="openBookingChat('decouverte');">
-            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">49€</span>
+            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">59€</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
       </div>
@@ -2487,7 +2506,7 @@
               <div class="tarif-offre-desc">1h, first session, not at the Paris clinic</div>
             </div>
             <div>
-              <div class="tarif-offre-prix">49€</div>
+              <div class="tarif-offre-prix">59€</div>
               <div class="tarif-offre-ancien">80€</div>
             </div>
           </div>
@@ -2499,7 +2518,7 @@
 
         <div style="text-align: center; margin-top: 40px;">
           <button type="button" class="btn-primary btn-offre" onclick="openBookingChat('decouverte');">
-            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">49€</span>
+            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">59€</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
@@ -2532,8 +2551,8 @@
           <p class="faq-teaser-answer">It can be intense on a very tight area, but it should never be unbearable pain. We stay in the "good discomfort" zone, and I adapt if an area is too sensitive.</p>
         </details>
         <details class="faq-teaser-item">
-          <summary>What is the 49€ discovery offer?<span class="faq-teaser-icon"></span></summary>
-          <p class="faq-teaser-answer">1 hour of deep tissue or sports massage for 49€ instead of 80€, reserved for your very first session, excluding travel fees. The idea is for you to try my method and see if it clicks.</p>
+          <summary>What is the 59€ discovery offer?<span class="faq-teaser-icon"></span></summary>
+          <p class="faq-teaser-answer">1 hour of deep tissue or sports massage for 59€ instead of 80€, reserved for your very first session, excluding travel fees. The idea is for you to try my method and see if it clicks.</p>
         </details>
         <details class="faq-teaser-item">
           <summary>I'm staying in a hotel. Can I book a massage?<span class="faq-teaser-icon"></span></summary>
@@ -2614,10 +2633,10 @@
         <div class="contact-cta-block">
           <h3 class="contact-cta-title">FIRST TIME?</h3>
           <p class="contact-cta-desc">
-            Take the discovery offer: 1 hour of deep tissue or sports massage for 49€ instead of 80€.
+            Take the discovery offer: 1 hour of deep tissue or sports massage for 59€ instead of 80€.
           </p>
           <button type="button" class="btn-primary btn-offre" onclick="openBookingChat('decouverte');">
-            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">49€</span>
+            Discovery offer <span class="btn-offre-ancien">80€</span> <span class="btn-offre-prix">59€</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <button type="button" class="btn-secondary" onclick="openBookingChat();">

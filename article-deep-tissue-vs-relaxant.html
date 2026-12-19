@@ -154,10 +154,50 @@
     .nav-links a:hover { color: var(--or); }
     .nav-links a.active { color: var(--or); border-bottom: 2px solid var(--or); padding-bottom: 2px; }
 
-    @keyframes cta-shimmer {
-      0%   { left: -100%; }
-      30%  { left: 140%; }
-      100% { left: 140%; }
+    /* Lien vers la version anglaise : petit drapeau britannique */
+    .nav-links a.nav-lang { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-links a.nav-lang::before {
+      content: '';
+      width: 20px; height: 11px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2060%2030%27%3E%3Cpath%20fill%3D%27%23012169%27%20d%3D%27M0%200h60v30H0z%27%2F%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20d%3D%27M0%200l60%2030M60%200L0%2030%27%2F%3E%3Cpath%20stroke%3D%27%23C8102E%27%20stroke-width%3D%273%27%20d%3D%27M0%200l60%2030M60%200L0%2030%27%2F%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20d%3D%27M30%200v30M0%2015h60%27%2F%3E%3Cpath%20stroke%3D%27%23C8102E%27%20stroke-width%3D%276%27%20d%3D%27M30%200v30M0%2015h60%27%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
+    }
+
+    /* CTA : de temps en temps, une bordure néon violette fait un tour du bouton (cycle 6 s, visible environ 2 s) */
+    @property --cta-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes cta-ring {
+      0%   { --cta-a: 0deg; opacity: 0; }
+      4%   { opacity: 1; }
+      28%  { opacity: 1; }
+      33%  { --cta-a: 360deg; opacity: 0; }
+      100% { --cta-a: 360deg; opacity: 0; }
+    }
+    .nav-cta,
+    .nav-mobile-cta { overflow: visible; isolation: isolate; }
+    .nav-cta::before,
+    .nav-mobile-cta::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      z-index: -2;
+      pointer-events: none;
+      background: conic-gradient(from var(--cta-a), transparent 0 50%, #B026FF 72%, #fff 88%, transparent 100%);
+      filter: drop-shadow(0 0 2px #B026FF);
+      opacity: 0;
+      animation: cta-ring 6s linear infinite 1.5s;
+      transition: filter 0.2s;
+    }
+    .nav-cta::after,
+    .nav-mobile-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: inherit;
+    }
+    .nav-cta:hover::before,
+    .nav-mobile-cta:hover::before { filter: drop-shadow(0 0 5px #B026FF); }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-cta::before, .nav-mobile-cta::before { animation: none; }
     }
 
     .nav-cta {
@@ -168,24 +208,13 @@
       margin-left: 36px;
       transition: background 0.2s !important;
       position: relative;
-      overflow: hidden;
       border: none;
       cursor: pointer;
       font-family: inherit;
       font-size: inherit;
     }
 
-    .nav-cta::after {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(176,38,255,0.55) 50%, transparent 80%);
-      animation: cta-shimmer 2.5s ease-in-out infinite 1s;
-    }
-
     .nav-cta:hover { background: var(--or-clair) !important; color: var(--noir) !important; }
-    .nav-cta:hover::after { animation: none; }
 
     .nav-mobile-cta {
       display: none;
@@ -199,23 +228,12 @@
       white-space: nowrap;
       transition: background 0.2s;
       position: relative;
-      overflow: hidden;
       border: none;
       cursor: pointer;
       font-family: inherit;
     }
 
-    .nav-mobile-cta::after {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(176,38,255,0.55) 50%, transparent 80%);
-      animation: cta-shimmer 2.5s ease-in-out infinite 1s;
-    }
-
     .nav-mobile-cta:hover { background: var(--or-clair); }
-    .nav-mobile-cta:hover::after { animation: none; }
 
     .nav-burger {
       display: none;
@@ -593,6 +611,7 @@
         <li><a href="index.html#tarifs">Tarifs</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="en/index.html" class="nav-lang" hreflang="en" lang="en">EN</a></li>
       </ul>
       <button type="button" class="nav-cta" onclick="openBookingChat();">Prendre RDV</button>
       <button type="button" class="nav-mobile-cta" onclick="openBookingChat();">Réserver</button>
@@ -759,7 +778,7 @@
         <p>Je me déplace sur Paris & Île-de-France, et je propose aussi des séances lors d'événements en salle de sport chez On Air (La Ville-du-Bois, 91 & Ivry-sur-Seine, 94) et Keepcool (Savigny). Formé par Marius Malarme, champion d'Europe de massage 2022 et 2025. 44 avis 5 étoiles Google.</p>
 
         <div class="article-cta-inline">
-          <p>Tu sais maintenant que c'est le deep tissue dont tu as besoin ? Réserve ta première séance à <span style="color: var(--or); font-weight: 600;">49€ au lieu de <span style="text-decoration: line-through;">80€</span></span>.</p>
+          <p>Tu sais maintenant que c'est le deep tissue dont tu as besoin ? Réserve ta première séance à <span style="color: var(--or); font-weight: 600;">59€ au lieu de <span style="text-decoration: line-through;">80€</span></span>.</p>
           <button type="button" class="btn-primary" onclick="openBookingChat('decouverte');">
             Prendre rendez-vous
             <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -773,9 +792,9 @@
 
         <div class="sidebar-card">
           <div class="sidebar-card-title">Offre découverte</div>
-          <p>Première séance deep tissue ou sportif à 49€ au lieu de 80€.</p>
+          <p>Première séance deep tissue ou sportif à 59€ au lieu de 80€.</p>
           <button type="button" class="sidebar-btn-primary" onclick="openBookingChat('decouverte');">
-            Réserver — 49€
+            Réserver — 59€
           </button>
         </div>
 

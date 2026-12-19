@@ -162,13 +162,13 @@ function resetAndOpenChat() {
 // Raccourci pour tous les boutons "rendez-vous" du site (header, hero, bloc
 // contact...) : ouvre le chat direct sur l'etape de reservation, sans passer
 // par le choix question/reservation. offre="decouverte" tague la demande
-// (bouton "Offre decouverte - 49€") pour que Steven la voie dans le recap.
+// (bouton "Offre decouverte - 59€") pour que Steven la voie dans le recap.
 function openBookingChat(offre) {
   resetAndOpenChat();
   if (offre === 'decouverte') {
     chatSel.offre = 'decouverte';
     setTimeout(() => {
-      botMsg(t("Tu profites de l'offre découverte 🎁 : 1h de deep tissue ou sportif à 49€ au lieu de 80€, réservée à ta première séance.", "You're getting the discovery offer 🎁: 1h of deep tissue or sports massage for 49€ instead of 80€, reserved for your first session."));
+      botMsg(t("Tu profites de l'offre découverte 🎁 : 1h de deep tissue ou sportif à 59€ au lieu de 80€, réservée à ta première séance.", "You're getting the discovery offer 🎁: 1h of deep tissue or sports massage for 59€ instead of 80€, reserved for your first session."));
       showStep('start');
     }, 300);
   } else if (offre === 'tarif') {
@@ -592,18 +592,20 @@ function showConfirm() {
   setTimeout(() => {
     botMsg(t("Voici ta demande :", "Here is your request:"));
     setTimeout(() => {
-      let recap = (s.offre === 'decouverte' ? t("🎁 Offre découverte — 49€\n", "🎁 Discovery offer — 49€\n") : "") +
+      let recap = (s.offre === 'decouverte' ? t("🎁 Offre découverte — 59€\n", "🎁 Discovery offer — 59€\n") : "") +
         s.nom + "\n" + s.email + (s.adresse ? "\n" + s.adresse : "") +
         "\n\n" + s.type + " · " + s.format + " · " + s.duree +
         t("\nCréneau : ", "\nSlot: ") + s.creneau;
       botMsg(recap);
       if (s.format === FORMAT_PARIS) {
-        botMsg(t("Au cabinet de Paris, un acompte de 30€ confirme la séance, remboursé si tu annules au moins 48h avant. Le créneau reste à confirmer selon la disponibilité de la salle.", "At the Paris clinic, a 30€ deposit confirms the session, refunded if you cancel at least 48h ahead. The slot is subject to room availability."));
+        botMsg(t("Un acompte de 30€ te sera demandé pour confirmer la séance, remboursé si tu annules au moins 48h avant.", "A 30€ deposit will be requested to confirm the session, refunded if you cancel at least 48h ahead."));
+      } else {
+        botMsg(t("Un acompte de 10€ te sera demandé pour confirmer la séance, remboursé si tu annules au moins 24h avant.", "A 10€ deposit will be requested to confirm the session, refunded if you cancel at least 24h ahead."));
       }
       setTimeout(() => {
         botMsg(t("Je t'envoie ça à Steven directement 👇", "I'm sending this to Steven directly 👇"));
         const waMsg = encodeURIComponent(
-          (s.offre === 'decouverte' ? t("🎁 Offre découverte (1h à 49€) :\n", "🎁 Discovery offer (1h for 49€):\n") : "") +
+          (s.offre === 'decouverte' ? t("🎁 Offre découverte (1h à 59€) :\n", "🎁 Discovery offer (1h for 59€):\n") : "") +
           t("Bonjour Steven, je souhaite réserver une séance :\n", "Hello Steven, I'd like to book a session:\n") +
           t("- Nom : ", "- Name: ") + s.nom + "\n" +
           "- Email: " + s.email + "\n" +
