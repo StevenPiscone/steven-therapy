@@ -127,6 +127,49 @@ const flow = {
     key: "adresse",
     placeholder: t("Numéro, rue, ville, code postal", "Street number, street, city, postal code"),
     next: "confirm"
+  },
+  // ─── Parcours carte cadeau (page carte-cadeau.html, via openGiftChat) ───
+  cadeau_montant: {
+    msg: t("Quel montant tu veux offrir ?", "Which amount would you like to give?"),
+    choices: [
+      { label: t("🎁 Découverte · 59 €", "🎁 Discovery · 59 €"), key: "montant", val: "59", next: "cadeau_pour" },
+      { label: "1h · 80 €", key: "montant", val: "80", next: "cadeau_pour" },
+      { label: "1h30 · 120 €", key: "montant", val: "120", next: "cadeau_pour" },
+      { label: "2h · 160 €", key: "montant", val: "160", next: "cadeau_pour" },
+      { label: t("✏️ Autre montant", "✏️ Other amount"), key: null, val: null, next: "cadeau_autre" }
+    ]
+  },
+  cadeau_autre: {
+    msg: t("Quel montant souhaites-tu offrir, en euros ? (entre 20 et 500)", "Which amount would you like to give, in euros? (between 20 and 500)"),
+    isTextInput: true,
+    key: "montant",
+    placeholder: t("Ex : 100", "E.g. 100"),
+    validate: (v) => /^\s*\d{2,3}\s*(€|euros?)?\s*$/i.test(v) && parseInt(v.replace(/\D/g, ''), 10) >= 20 && parseInt(v.replace(/\D/g, ''), 10) <= 500,
+    invalidMsg: t("Indique un montant en chiffres, entre 20 et 500 €.", "Please enter an amount in digits, between 20 and 500 €."),
+    next: "cadeau_pour"
+  },
+  cadeau_pour: {
+    msg: t("C'est pour qui ? Donne-moi le prénom de la personne à qui tu l'offres.", "Who is it for? Give me the first name of the person you're giving it to."),
+    isTextInput: true,
+    key: "beneficiaire",
+    placeholder: t("Son prénom", "Their first name"),
+    next: "cadeau_nom"
+  },
+  cadeau_nom: {
+    msg: t("Et toi, c'est quoi ton nom et prénom ?", "And you, what's your full name?"),
+    isTextInput: true,
+    key: "nom",
+    placeholder: t("Ton nom et prénom", "Your full name"),
+    next: "cadeau_email"
+  },
+  cadeau_email: {
+    msg: t("Ton email, pour que je t'envoie la carte au format numérique ?", "Your email, so I can send you the digital gift card?"),
+    isTextInput: true,
+    key: "email",
+    placeholder: t("ton@email.com", "you@email.com"),
+    validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    invalidMsg: t("Ça ne ressemble pas à une adresse email valide, tu peux revérifier ?", "That doesn't look like a valid email address, can you double-check?"),
+    next: "cadeau_confirm"
   }
 };
 
@@ -135,7 +178,10 @@ function toggleChat() {
   document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
   if (chatOpen) {
     document.getElementById('chatNotif').style.display = 'none';
-    if (!document.getElementById('chatMessages').children.length) startChat();
+    if (!document.getElementById('chatMessages').children.length) {
+      // page carte cadeau (<body data-chat-entry="cadeau">) : la bulle arrive directement au choix du montant
+      if (document.body.getAttribute('data-chat-entry') === 'cadeau') startGiftFlow(); else startChat();
+    }
     trackChatEvent('chatbot_open', { entry_point: 'bubble' });
   }
 }
@@ -185,6 +231,33 @@ function openFaqChat() {
   showStep('faq');
 }
 
+// Raccourci des boutons de la page carte cadeau : ouvre le chat sur le parcours
+// carte cadeau. Sans montant, le bot demande quel montant offrir ; avec un
+// montant (bouton d'une carte), il passe directement a la question suivante.
+function openGiftChat(montant) {
+  resetAndOpenChat();
+  chatSel.cadeau = true;
+  trackChatEvent('chatbot_gift_open', { montant: montant || 'a_choisir' });
+  const montants = ['59', '80', '120', '160'];
+  if (montant && montants.includes(String(montant))) {
+    chatSel.montant = String(montant);
+    chatCurrentStep = 'cadeau_montant'; // le bouton Retour ramene au choix du montant
+    showStep('cadeau_pour', t("Parfait, une carte cadeau à " + montant + " € 🎁 C'est pour qui ? Donne-moi le prénom de la personne à qui tu l'offres.", "Great, a " + montant + " € gift card 🎁 Who is it for? Give me the first name of the person you're giving it to."));
+  } else {
+    showGiftAmountStep();
+  }
+}
+
+function showGiftAmountStep() {
+  showStep('cadeau_montant', t("Une carte cadeau, super idée 🎁 Quel montant tu veux offrir ?", "A gift card, great idea 🎁 Which amount would you like to give?"));
+}
+
+function startGiftFlow() {
+  chatSel = { cadeau: true };
+  trackChatEvent('chatbot_gift_open', { montant: 'a_choisir' });
+  showGiftAmountStep();
+}
+
 function botMsg(text) {
   const el = document.createElement('div');
   el.className = 'msg-bot';
@@ -232,6 +305,7 @@ function setChoices(choices) {
 
 function showStep(key, overrideMsg, isBack) {
   if (key === 'confirm') { showConfirm(); return; }
+  if (key === 'cadeau_confirm') { showGiftConfirm(); return; }
   const step = flow[key];
   if (!step) return;
   if (!isBack && chatCurrentStep && chatCurrentStep !== key) chatHistory.push(chatCurrentStep);
@@ -616,6 +690,40 @@ function showConfirm() {
           t("- Créneau souhaité : ", "- Preferred slot: ") + s.creneau
         );
         waLink(t("Finaliser sur WhatsApp →", "Finish on WhatsApp →"), waMsg);
+      }, 500);
+    }, 500);
+  }, 300);
+}
+
+function showGiftConfirm() {
+  const s = chatSel;
+  chatCurrentStep = 'cadeau_confirm';
+  document.getElementById('chatChoices').innerHTML = '';
+  const montant = (String(s.montant).match(/\d+/) || [''])[0];
+  const intitules = {
+    '59': t("Séance Découverte, 1h, première séance", "Discovery session, 1h, first session"),
+    '80': t("Séance 1h", "1h session"),
+    '120': t("Séance 1h30", "1h30 session"),
+    '160': t("Séance 2h", "2h session")
+  };
+  const intitule = intitules[montant] ? ' (' + intitules[montant] + ')' : '';
+  setTimeout(() => {
+    botMsg(t("Voici ta demande :", "Here is your request:"));
+    setTimeout(() => {
+      botMsg("🎁 " + t("Carte cadeau", "Gift card") + " · " + montant + " €" + intitule +
+        "\n" + t("Pour : ", "For: ") + s.beneficiaire +
+        "\n" + s.nom + "\n" + s.email);
+      botMsg(t("Steven te répond sur WhatsApp avec les infos pour régler par virement ou par lien de paiement, puis t'envoie la carte au format numérique dès réception.", "Steven will reply on WhatsApp with the payment details (bank transfer or payment link), then send you the digital gift card once it's paid."));
+      setTimeout(() => {
+        botMsg(t("Je t'envoie ça à Steven directement 👇", "I'm sending this to Steven directly 👇"));
+        const waMsg = encodeURIComponent(
+          t("🎁 Carte cadeau\nBonjour Steven, je souhaite offrir une carte cadeau :\n", "🎁 Gift card\nHello Steven, I'd like to give a gift card:\n") +
+          t("- Montant : ", "- Amount: ") + montant + " €" + intitule + "\n" +
+          t("- Pour : ", "- For: ") + s.beneficiaire + "\n" +
+          t("- De la part de : ", "- From: ") + s.nom + "\n" +
+          "- Email: " + s.email
+        );
+        waLink(t("Envoyer ma demande sur WhatsApp →", "Send my request on WhatsApp →"), waMsg);
       }, 500);
     }, 500);
   }, 300);

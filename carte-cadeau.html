@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/apple-touch-icon.png">
+
+  <title>Carte cadeau massage sportif & deep tissue | Steven Therapy</title>
+  <meta name="description" content="Offre une séance de massage sportif ou deep tissue : carte cadeau Steven Therapy à Choisy-le-Roi, Paris 7e et à domicile, envoyée au format numérique, prête à offrir.">
+  <link rel="canonical" href="https://steventherapy.fr/carte-cadeau">
+
+  <meta property="og:title" content="Carte cadeau | Steven Therapy">
+  <meta property="og:description" content="Offre une séance de massage sportif ou deep tissue, envoyée au format numérique, prête à offrir.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://steventherapy.fr/carte-cadeau">
+  <meta property="og:image" content="https://steventherapy.fr/Assets/masseur-sportif-deep-tissue-choisy-le-roi.jpg">
+
+  <!-- CSS critique du bouton chat (evite un flash non stylise le temps que chatbot.css charge en async) -->
+  <style>
+    #chatbot-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #D4AF37;
+      color: #0a0a08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 300;
+      box-shadow: 0 4px 24px rgba(212,175,55,0.45);
+      border: none;
+    }
+  </style>
+
+  <!-- legal.css/chatbot.css en chargement async (preload + swap) : non critiques pour le rendu au-dessus de la ligne de flottaison -->
+  <link rel="preload" href="Assets/legal.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="Assets/chatbot.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="Assets/legal.css">
+    <link rel="stylesheet" href="Assets/chatbot.css">
+  </noscript>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir: #0a0a08;
+      --or: #D4AF37;
+      --or-clair: #e8c94a;
+      --blanc: #FDFCF8;
+      --gris: #1a1a18;
+      --gris-texte: #8a8a7a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--noir);
+      color: var(--blanc);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 0;
+      transition: background 0.3s, padding 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 10, 8, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(176, 38, 255, 0.2);
+      box-shadow: 0 4px 24px rgba(176, 38, 255, 0.15);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-logo .logo-pc { display: none; }
+
+    @media (max-width: 640px) {
+      .nav-logo .logo-desktop { display: none; }
+      .nav-logo .logo-pc { display: block; height: 40px; width: 40px; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(253,252,248,0.7);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--or); }
+
+    /* Lien vers la version anglaise : petit drapeau britannique */
+    .nav-links a.nav-lang { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-links a.nav-lang::before {
+      content: '';
+      width: 20px; height: 11px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2060%2030%27%3E%3Cpath%20fill%3D%27%23012169%27%20d%3D%27M0%200h60v30H0z%27%2F%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20d%3D%27M0%200l60%2030M60%200L0%2030%27%2F%3E%3Cpath%20stroke%3D%27%23C8102E%27%20stroke-width%3D%273%27%20d%3D%27M0%200l60%2030M60%200L0%2030%27%2F%3E%3Cpath%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20d%3D%27M30%200v30M0%2015h60%27%2F%3E%3Cpath%20stroke%3D%27%23C8102E%27%20stroke-width%3D%276%27%20d%3D%27M30%200v30M0%2015h60%27%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
+    }
+
+    /* CTA : de temps en temps, une bordure néon violette fait un tour du bouton (cycle 6 s, visible environ 2 s) */
+    @property --cta-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes cta-ring {
+      0%   { --cta-a: 0deg; opacity: 0; }
+      4%   { opacity: 1; }
+      28%  { opacity: 1; }
+      33%  { --cta-a: 360deg; opacity: 0; }
+      100% { --cta-a: 360deg; opacity: 0; }
+    }
+    .nav-cta,
+    .nav-mobile-cta { overflow: visible; isolation: isolate; }
+    .nav-cta::before,
+    .nav-mobile-cta::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      z-index: -2;
+      pointer-events: none;
+      background: conic-gradient(from var(--cta-a), transparent 0 50%, #B026FF 72%, #fff 88%, transparent 100%);
+      filter: drop-shadow(0 0 2px #B026FF);
+      opacity: 0;
+      animation: cta-ring 6s linear infinite 1.5s;
+      transition: filter 0.2s;
+    }
+    .nav-cta::after,
+    .nav-mobile-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: inherit;
+    }
+    .nav-cta:hover::before,
+    .nav-mobile-cta:hover::before { filter: drop-shadow(0 0 5px #B026FF); }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-cta::before, .nav-mobile-cta::before { animation: none; }
+    }
+
+    .nav-cta {
+      background: var(--or);
+      color: var(--noir) !important;
+      padding: 10px 22px;
+      font-weight: 700 !important;
+      margin-left: 32px;
+      transition: background 0.2s !important;
+      position: relative;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .nav-cta:hover { background: var(--or-clair) !important; color: var(--noir) !important; }
+
+    .nav-mobile-cta {
+      display: none;
+      background: var(--or);
+      color: var(--noir) !important;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      white-space: nowrap;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .nav-mobile-cta:hover { background: var(--or-clair); }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-burger span {
+      width: 24px; height: 2px;
+      background: var(--blanc);
+      transition: 0.3s;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-links.nav-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(10,10,8,0.97);
+        padding: 24px;
+        gap: 20px;
+        border-top: 1px solid rgba(212,175,55,0.15);
+        z-index: 99;
+      }
+      .nav-burger { display: flex; }
+      .nav-mobile-cta { display: block; margin-left: auto; margin-right: 16px; }
+    }
+
+    /* ─── CONTENU LÉGAL ─── */
+    .legal-content {
+      padding: 160px 0 96px;
+    }
+
+    .legal-content-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .legal-content h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.04em;
+      font-size: clamp(40px, 6vw, 64px);
+      color: var(--blanc);
+      margin-bottom: 8px;
+    }
+
+    .legal-updated {
+      font-size: 12px;
+      color: rgba(253,252,248,0.55);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .legal-content h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.04em;
+      font-size: clamp(20px, 3vw, 26px);
+      color: var(--or);
+      margin-top: 48px;
+      margin-bottom: 16px;
+    }
+
+    .legal-content h2:first-of-type { margin-top: 0; }
+
+    .legal-content p {
+      font-size: 15px;
+      color: rgba(253,252,248,0.7);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .legal-content ul {
+      margin: 0 0 16px 0;
+      padding-left: 20px;
+      color: rgba(253,252,248,0.7);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .legal-content li { margin-bottom: 6px; }
+    .legal-content a { color: var(--or); text-decoration: underline; }
+    .legal-content strong { color: var(--blanc); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--noir);
+      border-top: 1px solid rgba(253,252,248,0.06);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo span { color: var(--or); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(253,252,248,0.55);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(253,252,248,0.55);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--or); }
+
+    /* Footer mobile : aligne sur index.html */
+    @media (max-width: 640px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-logo { width: 100%; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
+      .footer-links a { white-space: nowrap; }
+    }
+  </style>
+
+  <style>
+    .gift-page { padding: 176px 0 72px; background: var(--noir); color: var(--blanc); }
+    .gift-page .container, .gift-band .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .gift-eyebrow { color: var(--or); letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; font-weight: 600; margin-bottom: 14px; }
+    .gift-page h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: .02em; margin-bottom: 18px; }
+    .gift-lead { color: var(--gris-texte); font-size: 1.1rem; line-height: 1.6; max-width: 640px; margin-bottom: 44px; }
+    .gift-card { background: var(--gris); border: 1px solid rgba(212,175,55,.28); border-radius: 6px; padding: 28px 24px; display: flex; flex-direction: column; }
+    .gift-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: .04em; color: var(--blanc); margin-bottom: 6px; }
+    .gift-price { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--or); line-height: 1; margin-bottom: 14px; }
+    .gift-desc { color: var(--gris-texte); font-size: .95rem; line-height: 1.6; margin-bottom: 22px; flex: 1; }
+    .gift-btn { display: block; text-align: center; background: var(--or); color: var(--noir); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: 14px 18px; border-radius: 3px; text-decoration: none; transition: background .2s; }
+    .gift-btn:hover { background: var(--or-clair); }
+    button.gift-btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+    .gift-link { background: none; border: 0; padding: 0; font: inherit; color: var(--or); text-decoration: underline; cursor: pointer; }
+    /* Carrousels : une seule ligne, swipe au doigt, flèches et points quand ça défile */
+    .gift-grid, .gift-slides { display: flex; gap: 20px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .gift-grid::-webkit-scrollbar, .gift-slides::-webkit-scrollbar { display: none; }
+    .gift-grid { margin-bottom: 28px; }
+    .gift-slides { margin-bottom: 18px; }
+    .gift-grid > .gift-card, .gift-slides > .gp { flex: 0 0 calc((100% - 40px) / 3); width: auto; min-width: 0; scroll-snap-align: start; }
+    .gc-wrap { position: relative; }
+    .gc-dots { display: none; justify-content: center; gap: 8px; margin: 14px 0 6px; }
+    .gc-wrap.gc-has-overflow .gc-dots { display: flex; }
+    .gc-dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(253,252,248,.25); cursor: pointer; }
+    .gc-dot.gc-active { background: var(--or); }
+    .gc-arrow { display: none; position: absolute; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(212,175,55,.6); background: rgba(10,10,8,.85); color: var(--or); font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 2; }
+    .gc-arrow:disabled { opacity: .3; cursor: default; }
+    .gc-prev { left: -14px; }
+    .gc-next { right: -14px; }
+    @media (hover: hover) and (min-width: 861px) { .gc-wrap.gc-has-overflow .gc-arrow { display: block; } }
+    /* Fil d'Ariane : barre fixe sous le menu, le fil doré se tend au fil du scroll */
+    .gc-trail { position: fixed; left: 0; right: 0; top: var(--gct-top, 70px); z-index: 90; background: rgba(10,10,8,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212,175,55,.22); }
+    .gct-inner { max-width: 1040px; margin: 0 auto; padding: 9px 24px 11px; }
+    .gct-list { list-style: none; display: flex; align-items: center; gap: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+    .gct-list li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .gct-list li + li::before { content: "\203A"; color: rgba(212,175,55,.55); font-size: 1rem; line-height: 1; font-weight: 400; }
+    .gct-list a { color: var(--gris-texte); text-decoration: none; transition: color .2s; }
+    .gct-list a:hover { color: var(--or); }
+    .gct-current { color: var(--or); display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .gct-current.gct-in { animation: gctIn .28s ease both; }
+    @keyframes gctIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .gct-thread { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: rgba(212,175,55,.16); }
+    .gct-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(212,175,55,.35), var(--or)); }
+    .gct-fill::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--or-clair); box-shadow: 0 0 10px 2px rgba(212,175,55,.75); }
+    .gct-node { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; padding: 0; border-radius: 50%; border: 1.5px solid var(--or); background: var(--noir); cursor: pointer; }
+    .gct-node::before { content: ""; position: absolute; inset: -14px; }
+    .gct-node.gct-done { background: var(--or); }
+    .gc-section { scroll-margin-top: 150px; }
+    @media (prefers-reduced-motion: reduce) { .gct-current.gct-in { animation: none; } }
+    /* Bandes de couleur : noir, clair, gris, clair, gris (même recette que la page d'accueil) */
+    .gift-band { padding: 72px 0; color: var(--blanc); }
+    .gift-band .container > :last-child { margin-bottom: 0; }
+    .gift-band .gift-who { margin: 0; }
+    .gift-gris { background: var(--gris); }
+    .gift-light { background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)), #D4AF37; color: #1a1512; }
+    .gift-light .gift-h2 { color: #1a1512; }
+    .gift-light .gift-steps { color: rgba(26,21,18,.78); }
+    .gift-light .gift-steps strong { color: #1a1512; }
+    .gift-light .gift-steps li::marker { color: #8a6a1f; font-weight: 700; }
+    .gift-light .gift-terms { color: rgba(26,21,18,.78); }
+    .gift-light a { color: #8a6a1f; }
+    .gift-other { color: var(--gris-texte); margin-bottom: 0; }
+    .gift-other a, .gift-terms a { color: var(--or); }
+    .gift-h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .03em; color: var(--blanc); margin: 0 0 18px; }
+    .gift-steps, .gift-terms { color: var(--gris-texte); line-height: 1.7; margin: 0 0 48px 22px; max-width: 760px; }
+    .gift-steps li, .gift-terms li { margin-bottom: 10px; padding-left: 4px; }
+    .gift-steps strong { color: var(--blanc); }
+    .gift-rating { display: inline-block; margin: -20px 0 40px; color: var(--blanc); text-decoration: none; font-size: .95rem; border: 1px solid rgba(212,175,55,.35); border-radius: 100px; padding: 8px 16px; }
+    .gift-rating:hover { border-color: var(--or); }
+    .gift-stars { color: var(--or); letter-spacing: .1em; }
+    .gift-who { margin: 24px 0 56px; }
+    .gift-who > .gift-h2 { margin-bottom: 20px; }
+    .gift-who-frame { position: relative; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid rgba(212,175,55,.28); background: var(--noir); }
+    .gift-who-frame::before { content: ""; display: block; padding-top: 34%; }
+    .gift-who-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+    .gift-who-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(10,10,8,.88) 0%, rgba(10,10,8,.76) 28%, rgba(10,10,8,.48) 52%, rgba(10,10,8,.14) 76%, rgba(10,10,8,0) 100%); }
+    .gift-who-text { position: relative; z-index: 2; padding: 0 32px 24px; }
+    .gift-who-text strong { color: var(--or); font-weight: 700; }
+    .gift-who-text p { color: rgba(253,252,248,.92); line-height: 1.6; margin: 0 0 14px; max-width: 640px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+    .gift-checks { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+    .gift-checks li { color: var(--blanc); line-height: 1.45; padding: 0 0 8px 28px; position: relative; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+    .gift-checks li strong { color: var(--or); font-weight: 700; }
+    .gift-checks li::before { content: "✓"; color: var(--or); font-weight: 700; position: absolute; left: 0; }
+    .gp { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; border: 1px solid rgba(212,175,55,.28); background: #0a0a08; }
+    .gp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gift-reviews-link { margin-bottom: 40px; }
+    .gift-reviews-link a { color: var(--or); }
+    .gift-cta-row { margin-bottom: 56px; }
+    .gift-btn-center { max-width: 360px; display: block; margin: 0 auto; }
+    /* Titres centrés (accroche comprise, pour que le haut de page reste d'un bloc) */
+    .gift-page h1, .gift-page .gift-eyebrow, .gift-page .gift-h2, .gift-band .gift-h2 { text-align: center; }
+    .gift-page .gift-lead { text-align: center; margin-left: auto; margin-right: auto; }
+    .gift-page .gift-rating { display: table; margin-left: auto; margin-right: auto; }
+    /* Bandeau médaille, repris de la page d'accueil */
+    .gift-medal { display: table; margin: -20px auto 18px; background: var(--or); color: var(--noir); font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: .12em; padding: 10px 20px; text-align: center; }
+    .medal-court { display: none; }
+    .gift-page .gift-medal + .gift-rating { margin-top: 0; }
+    @media (max-width: 640px) { .gift-medal { margin-top: -16px; font-size: 16px; letter-spacing: .06em; padding: 8px 12px; } .medal-long { display: none; } .medal-court { display: inline; } }
+    @media (max-width: 860px) {
+      .gift-grid > .gift-card, .gift-slides > .gp { flex: 0 0 82%; }
+      .gift-who-frame::before { padding-top: 70%; }
+      .gift-who-photo { object-position: 50% 0%; }
+      .gift-who-text { padding: 0 18px 14px; }
+      .gift-who-text p { font-size: .95rem; margin-bottom: 10px; }
+      .gift-checks li { font-size: .92rem; }
+      .gift-rating { margin-top: -10px; }
+      .gift-page { padding-top: 140px; padding-bottom: 52px; }
+      .gift-band { padding: 52px 0; }
+      .gct-inner { padding: 8px 18px 10px; }
+      .gct-list { font-size: .66rem; gap: 8px; letter-spacing: .09em; }
+      .gct-list li { gap: 8px; }
+      .gc-section { scroll-margin-top: 120px; }
+    }
+    @media (max-width: 480px) {
+      .gct-list li:nth-child(2) { display: none; }
+    }
+    @media (min-width: 600px) and (max-width: 860px) {
+      .gift-who-frame::before { padding-top: 42%; }
+      .gift-who-photo { object-position: 50% 30%; }
+      .gift-grid > .gift-card, .gift-slides > .gp { flex: 0 0 70%; } .gift-slides > .gp { flex-basis: 46%; }
+    }
+    /* Tablette et ordinateur : pas de boîte noire ni d'effet sur la photo, texte à côté sur le fond de la section */
+    @media (min-width: 601px) {
+      .gift-who-frame { --who-bg: #FDFBF5; display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: center; background: transparent; border: 0; border-radius: 0; overflow: visible; }
+      .gift-who-frame::before { display: none; }
+      .gift-who-photo { position: relative; inset: auto; grid-column: 1; grid-row: 1; width: 100%; height: auto; aspect-ratio: 831 / 1248; object-position: 50% 20%; }
+      .gift-who-frame::after { inset: 0 auto 0 0; width: 42%; border-radius: 6px; background: linear-gradient(to top, rgba(10,10,8,.55) 0%, rgba(10,10,8,.26) 25%, rgba(10,10,8,0) 55%); }
+      .gift-who-photo { border-radius: 6px; }
+      .gift-who-text { grid-column: 2; grid-row: 1; padding: 0 0 0 36px; }
+      .gift-who-text p { color: #1a1512; font-size: 1.15rem; line-height: 1.7; margin-bottom: 22px; text-shadow: none; }
+      .gift-who-text strong, .gift-checks li strong { color: #0a0a08; font-weight: 700; }
+      .gift-checks li { color: #1a1512; font-size: 1.02rem; padding-bottom: 14px; text-shadow: none; }
+      .gift-checks li::before { color: #8a6a1f; }
+    }
+    @media (min-width: 601px) and (max-width: 860px) {
+      .gift-who-text { padding-left: 18px; }
+      .gift-who-text p { font-size: .98rem; margin-bottom: 16px; }
+      .gift-checks li { font-size: .92rem; padding-bottom: 10px; }
+    }
+  </style>
+</head>
+<body data-chat-entry="cadeau">
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img class="logo-desktop" src="Assets/logo.png" alt="Steven Therapy">
+        <img class="logo-pc" src="Assets/logo-split.png" alt="Steven Therapy">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#prestations">Prestations</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#tarifs">Tarifs</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="en/index.html" class="nav-lang" hreflang="en" lang="en">EN</a></li>
+      </ul>
+      <button type="button" class="nav-cta" onclick="openBookingChat();">Prendre RDV</button>
+      <button type="button" class="nav-mobile-cta" onclick="openBookingChat();">Réserver</button>
+      <div class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('nav-open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="gc-trail" id="gcTrail">
+    <div class="gct-inner">
+      <div role="navigation" aria-label="Fil d'Ariane">
+        <ol class="gct-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="carte-cadeau.html" id="gctHere">Carte cadeau</a></li>
+          <li aria-current="location"><span class="gct-current" id="gctCurrent">Les cartes</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="gct-thread" aria-hidden="true"><div class="gct-fill" id="gctFill"></div></div>
+  </div>
+
+  <!-- ─── CONTENU ─── -->
+  <section class="gift-page">
+    <div class="container">
+      <p class="gift-eyebrow gc-section" id="sec-cartes">Carte cadeau</p>
+      <h1>Offre une séance de massage sportif ou deep tissue</h1>
+      <p class="gift-lead">Une idée de dernière minute qui fait vraiment du bien. Choisis ta carte, je te l'envoie au format numérique, prête à offrir.</p>
+      <p class="gift-medal"><span class="medal-long">🥇 Technique médaillée d'or au Championnat d'Europe 2025</span><span class="medal-court">🥇 Technique médaillée d'or · Europe 2025</span></p>
+      <a class="gift-rating" href="https://www.google.com/maps?cid=818222348436398723" target="_blank" rel="noopener"><span class="gift-stars">★★★★★</span> <strong>5,0</strong> · 51 avis Google</a>
+
+      <div class="gift-grid">
+        <article class="gift-card">
+          <h2>Séance Découverte</h2>
+          <p class="gift-price">59 €</p>
+          <p class="gift-desc">1 heure de deep tissue ou de massage sportif, pour une première séance.<br>Au cabinet de Choisy-le-Roi ou à domicile, hors frais de déplacement.</p>
+          <button type="button" class="gift-btn" onclick="openGiftChat('59')">Offrir cette carte</button>
+        </article>
+        <article class="gift-card">
+          <h2>Séance 1h30</h2>
+          <p class="gift-price">120 €</p>
+          <p class="gift-desc">1h30 de deep tissue ou de massage sportif, au cabinet de Choisy-le-Roi ou à domicile, hors frais de déplacement.<br>Au cabinet de Paris 7e, la séance de 1h30 est à 150 € : la différence se règle sur place.</p>
+          <button type="button" class="gift-btn" onclick="openGiftChat('120')">Offrir cette carte</button>
+        </article>
+        <article class="gift-card">
+          <h2>Montant libre</h2>
+          <p class="gift-price">Au choix</p>
+          <p class="gift-desc">Tu choisis le montant que tu veux offrir, entre 20 et 500 €, par exemple une séance de 2h à 160 €. L'assistant te guide en quelques questions.</p>
+          <button type="button" class="gift-btn" onclick="openGiftChat()">Choisir un montant</button>
+        </article>
+      </div>
+
+      <p class="gift-other">Une question avant d'offrir ? <a href="https://wa.me/33612829315?text=Bonjour%20Steven%2C%20je%20souhaite%20offrir%20une%20carte%20cadeau%2C%20j'ai%20une%20question." target="_blank" rel="noopener">Écris-moi sur WhatsApp</a>.</p>
+
+    </div>
+  </section>
+
+  <section class="gift-band gift-light">
+    <div class="container">
+      <section class="gift-who gc-section" id="sec-qui">
+        <h2 class="gift-h2">Qui prendra soin de la personne que tu gâtes</h2>
+        <div class="gift-who-frame">
+          <img class="gift-who-photo" src="Assets/steven-massage-scapula-sourire.jpg" width="831" height="1248" loading="lazy" alt="Steven sourit pendant un massage deep tissue de l'omoplate">
+          <div class="gift-who-text">
+            <p>Je suis Steven, <strong>masseur sportif</strong> et <strong>deep tissue</strong>, formé par <strong>Marius Malarme</strong>, <strong>champion d'Europe</strong> de massage 2022 et 2025, et <strong>certifié depuis 2025</strong>.</p>
+            <ul class="gift-checks">
+            <li><strong>51 avis 5 étoiles</strong> sur Google</li>
+            <li>À <strong>Paris 7e</strong>, <strong>Choisy-le-Roi</strong> ou <strong>à domicile</strong>, selon ce qui lui convient</li>
+            <li>La carte est valable <strong>12 mois</strong></li>
+          </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="gift-band gift-gris">
+    <div class="container">
+      <h2 class="gift-h2 gc-section" id="sec-avis">Ce que disent mes clients</h2>
+      <div class="gift-slides">
+        <div class="gp"><img src="Assets/avis-post/avis-01.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles d'Iro P., danse : « The deep tissue with all the stretching made my body new. I danced again freely after a long time. »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-02.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles de James N., grappling et JJB : « Un gros travail sur mes tensions, trapèzes et jambes. »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-03.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles de Nour, The Peninsula Paris : « Professionnel ! Je vous le recommande fortement. »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-04.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles d'Alex D., musculation : « J'ai tout simplement perdu tous mes nœuds. »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-06.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles de Christine B., La Traver Seine : « Les tensions accumulées au fil de la course se sont envolées. »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-07.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles d'Eli, musculation et boxe française : « Relaxant et très technique, il cible chaque muscle avec précision. »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-08.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles de Kevin, powerlifting : « La gêne que j'avais au mollet gauche s'est atténuée au bout de 3 jours et aujourd'hui plus rien. Même le travail sur la jambe droite a aidé mon genou. Au quotidien, je suis bien plus confortable et j'ai même moins peur lors de mes entraînements ! »"></div>
+        <div class="gp"><img src="Assets/avis-post/avis-09.jpg" width="480" height="600" loading="lazy" alt="Avis 5 étoiles de Haissam M., futsal : « En tant qu'ancien sportif de haut niveau, je peux assurer que Steven sait parfaitement masser. »"></div>
+      </div>
+      <p class="gift-reviews-link"><a href="https://www.google.com/maps?cid=818222348436398723" target="_blank" rel="noopener">Lire les 51 avis sur Google</a></p>
+
+      <p class="gift-cta-row"><button type="button" class="gift-btn gift-btn-center" onclick="openGiftChat()">Offrir une carte cadeau</button></p>
+
+    </div>
+  </section>
+
+  <section class="gift-band gift-light">
+    <div class="container">
+      <h2 class="gift-h2 gc-section" id="sec-comment">Comment ça marche</h2>
+      <ol class="gift-steps">
+        <li><strong>Tu choisis ta carte</strong> : l'assistant te demande le prénom de la personne, ton nom et ton e-mail, puis t'envoie sur WhatsApp avec ta demande déjà écrite.</li>
+        <li><strong>Je te réponds</strong> avec les informations pour régler par virement ou par lien de paiement.</li>
+        <li><strong>Je t'envoie la carte au format numérique</strong> dès réception du paiement, avec son code. Tu la transmets par message ou tu l'imprimes.</li>
+        <li><strong>La personne réserve</strong> sa séance sur le site ou par message, en indiquant le code de la carte.</li>
+      </ol>
+
+    </div>
+  </section>
+
+  <section class="gift-band gift-gris">
+    <div class="container">
+      <h2 class="gift-h2 gc-section" id="sec-savoir">Bon à savoir</h2>
+      <ul class="gift-terms">
+        <li>La carte est valable 12 mois à partir de la date d'achat.</li>
+        <li>Elle s'utilise en une seule fois, sur rendez-vous.</li>
+        <li>La carte vaut paiement : aucun acompte n'est demandé pour la séance qu'elle couvre. Si la séance coûte plus que la carte, la différence se règle sur place.</li>
+        <li>La carte n'est ni remboursable, ni échangeable contre de l'argent.</li>
+        <li>Les contre-indications s'appliquent comme pour toute séance, voir la <a href="faq.html">FAQ</a>.</li>
+        <li>Pour tout le reste, les <a href="cgv.html">conditions générales de vente</a> s'appliquent.</li>
+      </ul>
+      <p class="gift-cta-row"><button type="button" class="gift-btn gift-btn-center" onclick="openGiftChat()">Offrir une carte cadeau</button></p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">STEVEN <span>THERAPY</span></div>
+          <ul class="footer-links">
+            <li><a href="index.html#prestations">Prestations</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+            <li><a href="index.html#avis">Avis</a></li>
+            <li><a href="index.html#tarifs">Tarifs</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        <p class="footer-copy">© 2026 Steven Therapy · Paris & Île-de-France</p>
+      </div>
+      <div class="footer-legal">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="cgv.html">CGV</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <button type="button" onclick="window.steventherapyResetCookieConsent && window.steventherapyResetCookieConsent()">Gérer les cookies</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── CHATBOT ─── -->
+  <button id="chatbot-btn" onclick="toggleChat()" aria-label="Réserver une séance">
+    <svg width="26" height="26" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <div class="chatbot-notif" id="chatNotif"></div>
+  </button>
+
+  <div id="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">ST</div>
+      <div class="chatbot-header-info">
+        <div class="chatbot-header-name">Steven Therapy</div>
+        <div class="chatbot-header-status">Répond en moins d'1h ⚡</div>
+      </div>
+      <button class="chatbot-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chatbot-body" id="chatBody">
+      <div class="chatbot-messages" id="chatMessages"></div>
+      <div class="chatbot-choices" id="chatChoices"></div>
+    </div>
+  </div>
+
+  <script src="Assets/chatbot.js"></script>
+  <!-- ─── FIN CHATBOT ─── -->
+
+  <script src="Assets/cookie-consent.js" defer></script>
+
+  <script>
+    (function () {
+      function makeBtn(cls, label, txt) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.textContent = txt;
+        return b;
+      }
+      document.querySelectorAll('.gift-grid, .gift-slides').forEach(function (track) {
+        var wrap = document.createElement('div');
+        wrap.className = 'gc-wrap';
+        track.parentNode.insertBefore(wrap, track);
+        wrap.appendChild(track);
+        var prev = makeBtn('gc-arrow gc-prev', 'Précédent', '\u2039');
+        var next = makeBtn('gc-arrow gc-next', 'Suivant', '\u203A');
+        var dots = document.createElement('div');
+        dots.className = 'gc-dots';
+        wrap.appendChild(prev); wrap.appendChild(next); wrap.appendChild(dots);
+        var n = track.children.length;
+        for (var i = 0; i < n; i++) {
+          (function (i) {
+            var d = makeBtn('gc-dot', 'Aller à la carte ' + (i + 1), '');
+            d.addEventListener('click', function () { track.scrollTo({ left: i * step(), behavior: 'smooth' }); });
+            dots.appendChild(d);
+          })(i);
+        }
+        function step() {
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return track.children[0].getBoundingClientRect().width + gap;
+        }
+        function update() {
+          var overflow = track.scrollWidth > track.clientWidth + 2;
+          wrap.classList.toggle('gc-has-overflow', overflow);
+          // un point par position de défilement, pas par carte : avec 3 cartes visibles, les 2 dernières n'ont pas la leur
+          var max = track.scrollWidth - track.clientWidth;
+          var pages = overflow ? Math.ceil(max / step() - 0.05) + 1 : 1;
+          var idx = track.scrollLeft >= max - 2 ? pages - 1 : Math.min(pages - 1, Math.round(track.scrollLeft / step()));
+          Array.prototype.forEach.call(dots.children, function (d, k) { d.hidden = k >= pages; d.classList.toggle('gc-active', k === idx); });
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        }
+        prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+        next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        window.addEventListener('load', update);
+        update();
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var trail = document.getElementById('gcTrail');
+      var nav = document.getElementById('navbar') || document.querySelector('nav');
+      var fill = document.getElementById('gctFill');
+      var cur = document.getElementById('gctCurrent');
+      var thread = trail.querySelector('.gct-thread');
+      var steps = [
+        { id: 'sec-cartes', label: 'Les cartes' },
+        { id: 'sec-qui', label: 'Qui je suis' },
+        { id: 'sec-avis', label: 'Les avis' },
+        { id: 'sec-comment', label: 'Comment \u00e7a marche' },
+        { id: 'sec-savoir', label: 'Bon \u00e0 savoir' }
+      ];
+      steps.forEach(function (s) { s.el = document.getElementById(s.id); });
+
+      // le fil ne se place pas par rapport au menu : on lit sa vraie hauteur
+      function placeBar() {
+        var b = nav.getBoundingClientRect().bottom;
+        trail.style.setProperty('--gct-top', Math.max(0, Math.round(b)) + 'px');
+      }
+      if (window.ResizeObserver) new ResizeObserver(placeBar).observe(nav);
+
+      // noeuds : un par section, posés à leur position dans le scroll
+      var nodes = steps.map(function (s, i) {
+        var n = document.createElement('button');
+        n.type = 'button'; n.className = 'gct-node'; n.setAttribute('aria-label', s.label);
+        n.addEventListener('click', function () { s.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        thread.appendChild(n);
+        return n;
+      });
+      function maxScroll() { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+      function layoutNodes() {
+        var m = maxScroll();
+        steps.forEach(function (s, i) {
+          var top = s.el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.32;
+          var p = i === 0 ? 0.012 : Math.min(0.985, Math.max(0.02, top / m));
+          nodes[i].style.left = (p * 100) + '%';
+          nodes[i]._p = p;
+        });
+      }
+
+      var active = -1;
+      function setActive(i) {
+        if (i === active) return;
+        active = i;
+        cur.textContent = steps[i].label;
+        cur.classList.remove('gct-in'); void cur.offsetWidth; cur.classList.add('gct-in');
+      }
+
+      function update() {
+        placeBar();
+        var y = window.scrollY, m = maxScroll();
+        var p = Math.min(1, Math.max(0, y / m));
+        fill.style.width = (p * 100) + '%';
+        var line = window.innerHeight * 0.32, idx = 0;
+        for (var i = 0; i < steps.length; i++) {
+          if (steps[i].el.getBoundingClientRect().top <= line) idx = i;
+        }
+        if (y >= m - 4) idx = steps.length - 1;
+        setActive(idx);
+        nodes.forEach(function (n) { n.classList.toggle('gct-done', p >= n._p - 0.001); });
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      function relayout() { layoutNodes(); update(); }
+      window.addEventListener('resize', relayout);
+      window.addEventListener('load', function () { setTimeout(relayout, 150); });
+      document.getElementById('gctHere').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      layoutNodes(); update();
+    })();
+  </script>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+</body>
+</html>
