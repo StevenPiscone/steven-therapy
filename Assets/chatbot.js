@@ -144,8 +144,8 @@ const flow = {
     isTextInput: true,
     key: "montant",
     placeholder: t("Ex : 100", "E.g. 100"),
-    validate: (v) => /^\s*\d{2,3}\s*(€|euros?)?\s*$/i.test(v) && parseInt(v.replace(/\D/g, ''), 10) >= 20 && parseInt(v.replace(/\D/g, ''), 10) <= 500,
-    invalidMsg: t("Je n'arrive pas à enregistrer ce montant. Indique un chiffre, par exemple 100. Pour un autre montant, écris à Steven sur WhatsApp.", "I can't record that amount. Enter a number, for example 100. For a different amount, message Steven on WhatsApp."),
+    validate: (v) => /^\s*\d[\d\s]*(€|euros?)?\s*$/i.test(v) && parseInt(v.replace(/\D/g, ''), 10) >= 20,
+    invalidMsg: t("Je n'arrive pas à enregistrer ce montant. Indique un chiffre à partir de 20, par exemple 100.", "I can't record that amount. Enter a number, 20 or more, for example 100."),
     next: "cadeau_pour"
   },
   cadeau_pour: {
@@ -699,7 +699,7 @@ function showGiftConfirm() {
   const s = chatSel;
   chatCurrentStep = 'cadeau_confirm';
   document.getElementById('chatChoices').innerHTML = '';
-  const montant = (String(s.montant).match(/\d+/) || [''])[0];
+  const montant = String(s.montant).replace(/\D/g, '').replace(/^0+/, ''); // "1 000 €" -> "1000"
   const intitules = {
     '59': t("Séance Découverte, 1h, première séance", "Discovery session, 1h, first session"),
     '80': t("Séance 1h", "1h session"),
