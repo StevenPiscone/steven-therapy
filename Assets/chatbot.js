@@ -140,12 +140,12 @@ const flow = {
     ]
   },
   cadeau_autre: {
-    msg: t("Quel montant souhaites-tu offrir, en euros ? (entre 20 et 500)", "Which amount would you like to give, in euros? (between 20 and 500)"),
+    msg: t("Quel montant souhaites-tu offrir, en euros ?", "Which amount would you like to give, in euros?"),
     isTextInput: true,
     key: "montant",
     placeholder: t("Ex : 100", "E.g. 100"),
     validate: (v) => /^\s*\d{2,3}\s*(€|euros?)?\s*$/i.test(v) && parseInt(v.replace(/\D/g, ''), 10) >= 20 && parseInt(v.replace(/\D/g, ''), 10) <= 500,
-    invalidMsg: t("Indique un montant en chiffres, entre 20 et 500 €.", "Please enter an amount in digits, between 20 and 500 €."),
+    invalidMsg: t("Je n'arrive pas à enregistrer ce montant. Indique un chiffre, par exemple 100. Pour un autre montant, écris à Steven sur WhatsApp.", "I can't record that amount. Enter a number, for example 100. For a different amount, message Steven on WhatsApp."),
     next: "cadeau_pour"
   },
   cadeau_pour: {
