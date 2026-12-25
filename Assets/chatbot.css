@@ -189,6 +189,11 @@
 }
 .chat-input:focus { border-color: var(--or); }
 .chat-input::placeholder { color: var(--gris-texte); }
+/* Ecrans tactiles : sous 16px, iOS zoome sur le champ au focus et ne dezoome pas,
+   le bouton d'envoi sort de l'ecran. */
+@media (pointer: coarse) {
+  .chat-input { font-size: 16px; }
+}
 /* L'icone calendrier native est noire par defaut (invisible sur fond sombre).
    Chrome ne permet pas de la colorer via color/fill, seulement via filter. */
 .chat-input::-webkit-calendar-picker-indicator {
